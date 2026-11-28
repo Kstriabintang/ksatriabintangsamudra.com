@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Personal site v2 of Ksatria Bintang Samudra</b><br>
-  <sub>AI Engineer · Automation Builder · Solutions Architect — Pontianak, Indonesia 🇮🇩</sub>
+  <sub>Product Engineer — Mining & Vertical SaaS (AI-augmented) — Riau, Indonesia 🇮🇩</sub>
 </p>
 
 <p align="center">
@@ -602,4 +602,4 @@ Store images in [`docs/screenshots/`](docs/screenshots/) with this naming:
 - **Code**: MIT — see [LICENSE](LICENSE).
 - **Content, photos and personal data**: © Ksatria Bintang Samudra, all rights reserved. Not covered by the MIT license.
 
-<p align="center"><sub>Built in Pontianak, Indonesia 🇮🇩</sub></p>
+<p align="center"><sub>Built in Riau, Indonesia 🇮🇩</sub></p>

@@ -84,7 +84,7 @@ async function sendAutoReply(env: Env, name: string, to: string): Promise<void> 
     <p>Hi ${escapeHtml(first)},</p>
     <p>Thanks for reaching out — your message landed with me and I'll get back to you within a couple of business days.</p>
     <p>In the meantime, feel free to explore my live demos at <a href="https://ksatriabintangsamudra.com/demos" style="color:#02aab0">ksatriabintangsamudra.com/demos</a>.</p>
-    <p style="margin-top:1.5rem">— Ksatria Bintang Samudra<br><span style="color:#667">AI Engineer · Automation Builder · Solutions Architect</span></p>
+    <p style="margin-top:1.5rem">— Ksatria Bintang Samudra<br><span style="color:#667">Product Engineer — Mining & Vertical SaaS</span></p>
   </div>`;
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',

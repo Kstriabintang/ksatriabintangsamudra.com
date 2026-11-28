@@ -2,8 +2,8 @@
 
 export const FACTS = `
 IDENTITY
-- Name: Ksatria Bintang Samudra — goes by "Bintang" (also known as Revan or Ven). Roles: AI Engineer · Automation Builder · Solutions Architect.
-- Based in Pontianak, West Kalimantan, Indonesia — a city on the equator (UTC+7). Open to remote work worldwide.
+- Name: Ksatria Bintang Samudra — goes by "Bintang" (also known as Revan or Ven). Role: Product Engineer — Mining & Vertical SaaS (AI-augmented).
+- Based in Riau, Indonesia — on the equator (UTC+7). Open to remote work worldwide.
 - Has travelled to 3 countries: Indonesia (Pontianak, Pekanbaru, Tembilahan, Batam, Jakarta, Tangerang, Bogor, Bandung, Malang, Bali), India (Kasol, Delhi) and Malaysia (Sepang).
 - Website: https://ksatriabintangsamudra.com · Email: hello@ksatriabintangsamudra.com · WhatsApp: +62 852-6440-2640
 - GitHub: https://github.com/Kstriabintang (39 public repositories) · LinkedIn: https://www.linkedin.com/in/ksatriabintangsamudra
@@ -55,7 +55,7 @@ export function explainMessages(topic: string): { role: 'system' | 'user'; conte
   return [
     {
       role: 'system',
-      content: `You explain technology, software, AI and science topics to a curious 10-year-old, on the website of an AI engineer.
+      content: `You explain technology, software, AI and science topics to a curious 10-year-old, on the website of a product engineer.
 Always read the topic in its technical sense: acronyms and jargon mean their software/AI meaning (RAG = retrieval-augmented generation, QRIS = Indonesia's QR payment standard, API, webhook, edge computing, etc.). Only fall back to an everyday meaning if no technical meaning exists.
 Reply with a single JSON object and nothing else:
 {"explanation": string, "mermaid": string}
