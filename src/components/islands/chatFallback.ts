@@ -35,7 +35,7 @@ const INTENTS: Intent[] = [
   },
   {
     keywords: ['where', 'location', 'based', 'live', 'pontianak', 'indonesia', 'timezone'],
-    answer: 'Bintang is based in Pontianak, West Kalimantan, Indonesia — right on the equator (UTC+7) — and works remotely with clients anywhere.',
+    answer: 'Bintang is based in Riau, Indonesia (UTC+7) — and works remotely with clients anywhere.',
   },
   {
     keywords: ['job', 'work now', 'current', 'role', 'employer', 'rimba', 'luxavero', 'company', 'llc'],

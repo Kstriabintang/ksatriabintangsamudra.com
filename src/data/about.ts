@@ -14,7 +14,7 @@ export interface AboutPhoto {
 export const about = {
   headline: { lead: 'Product Engineer.', em: 'Mining & Vertical SaaS.' },
   intro:
-    "I'm Bintang — an AI-augmented product engineer from Pontianak, Indonesia who ships production systems end to end. Right now that means CoalTrack, an anti-fraud attendance and payroll platform for mining crews; the internal systems of a live internet service provider; Vensix, an OpenAI-compatible LLM gateway; and Luxavero LLC, the US company behind my products.",
+    "I'm Bintang — an AI-augmented product engineer from Riau, Indonesia who ships production systems end to end. Right now that means CoalTrack, an anti-fraud attendance and payroll platform for mining crews; the internal systems of a live internet service provider; Vensix, an OpenAI-compatible LLM gateway; and Luxavero LLC, the US company behind my products.",
   personality:
     'Before I built products I broke them — penetration testing for clients on Upwork — and then kept a multi-domain Google Workspace running for a mining company. That habit stuck: I treat every webhook as hostile, every number as something a customer will check, and every deploy as something I will have to support at 3 AM.',
   closer:
@@ -23,7 +23,7 @@ export const about = {
     portrait: {
       src: '/images/profile.jpg',
       alt: 'Ksatria Bintang Samudra',
-      caption: 'Pontianak · 0° latitude',
+      caption: 'Riau, Indonesia',
       width: 640,
       height: 640,
       position: 'center 20%',
@@ -39,7 +39,7 @@ export const about = {
   } satisfies Record<'portrait' | 'collage', AboutPhoto>,
   facts: [
     { value: '15+', label: 'Live products' },
-    { value: '39', label: 'Public repos' },
+    { value: '30+', label: 'Public repos' },
     { value: '0°', label: 'Home latitude' },
     { value: 'QRIS', label: 'Native payments' },
     { value: '7', label: 'Languages in one app' },
@@ -48,7 +48,7 @@ export const about = {
   more: [
     { emoji: '⚙️', label: 'Uses', desc: 'Hardware, software, and the AI tooling I actually ship with.', href: '/uses/' },
     { emoji: '📄', label: 'Resume', desc: 'Experience, projects and verifiable credentials.', href: '/resume/' },
-    { emoji: '🐙', label: 'GitHub', desc: '42 public repositories — tools, demos and experiments.', href: 'https://github.com/Kstriabintang' },
+    { emoji: '🐙', label: 'GitHub', desc: '30+ public repositories — tools, demos and experiments.', href: 'https://github.com/Kstriabintang' },
   ],
 };
 
@@ -56,6 +56,6 @@ export const currently = [
   { emoji: '🤖', label: 'Building', value: 'Vensix AI gateway' },
   { emoji: '🚜', label: 'Shipping', value: 'CoalTrack 1.7' },
   { emoji: '🧠', label: 'Exploring', value: 'Multi-agent workflows' },
-  { emoji: '📍', label: 'Based in', value: 'Pontianak, Indonesia' },
+  { emoji: '📍', label: 'Based in', value: 'Riau, Indonesia' },
   { emoji: '🌏', label: 'Open to', value: 'Remote work worldwide' },
 ];

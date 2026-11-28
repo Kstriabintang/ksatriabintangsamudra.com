@@ -27,8 +27,8 @@ const places: Place[] = [
     flag: '🇮🇩',
     cities: ['Pontianak', 'Pekanbaru', 'Tembilahan', 'Batam', 'Jakarta', 'Tangerang', 'Bogor', 'Bandung', 'Malang', 'Bali'],
     spots: [
-      { name: 'Pontianak', lat: -0.0263, lng: 109.3425, home: true },
-      { name: 'Pekanbaru', lat: 0.5071, lng: 101.4478 },
+      { name: 'Pontianak', lat: -0.0263, lng: 109.3425 },
+      { name: 'Pekanbaru', lat: 0.5071, lng: 101.4478, home: true },
       { name: 'Tembilahan', lat: -0.3256, lng: 103.157 },
       { name: 'Batam', lat: 1.0456, lng: 104.0305 },
       { name: 'Jakarta', lat: -6.2088, lng: 106.8456 },
@@ -39,7 +39,7 @@ const places: Place[] = [
       { name: 'Bali', lat: -8.4095, lng: 115.1889 },
     ],
     memory:
-      'Home. Pontianak, right on the equator, is my base — the rest of the list runs from Sumatra and Batam across Java to Bali.',
+      'Home. Pekanbaru, Riau is my base — the rest of the list runs from Pontianak and Batam across Java to Bali.',
   },
   {
     id: 'india',

@@ -93,7 +93,7 @@ const FILES: Record<string, string> = {
 ${B}About Bintang${R}
 
   Product Engineer — Mining & Vertical SaaS, AI-augmented, based in
-  Pontianak, Indonesia — a city that sits right on the equator.
+  Riau, Indonesia.
 
   I ship production systems end to end: an OpenAI-compatible AI gateway
   with live cost metering, an anti-fraud attendance + payroll platform
@@ -157,7 +157,7 @@ ${rows.map(([c, d]) => `  ${T}${c.padEnd(18)}${R} ${d}`).join('\n')}
 function whoami(): string {
   return `
   ${B}Ksatria Bintang Samudra${R}
-  Product Engineer building production systems from Pontianak, Indonesia —
+  Product Engineer building production systems from Riau, Indonesia —
   LLM gateways, payment-native automation and field apps that people
   actually use every day.
 
@@ -190,7 +190,7 @@ function neofetch(): string {
   ${T}   .-.-.   ${R}   ${B}bintang@samudra${R}
   ${T}  ( 0°  )  ${R}   ───────────────
   ${T}   '-.-'   ${R}   ${T}OS:${R}       Human, equatorial edition
-  ${T}   / | \\   ${R}   ${T}Host:${R}     Pontianak, Indonesia
+  ${T}   / | \\   ${R}   ${T}Host:${R}     Riau, Indonesia
   ${T}  /  |  \\  ${R}   ${T}Kernel:${R}   Product Engineer
   ${T}     |     ${R}   ${T}Shell:${R}    TypeScript + Python
   ${T}    / \\    ${R}   ${T}Edge:${R}     Cloudflare Workers
