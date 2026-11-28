@@ -9,9 +9,9 @@ export const resume = {
   lede:
     'I build software for mining and telecom operators and ship it end to end — domain modelling, architecture, release engineering and operations. I specify the system, drive AI tooling through implementation, and verify what ships rather than trusting what it produces.',
   meta: [
-    { text: '📍 Pontianak, Indonesia' },
+    { text: '📍 Riau, Indonesia' },
     { text: '🇺🇸 Founder, Luxavero LLC', cls: 'pr' },
-    { text: '● Open to remote product & AI engineering roles', cls: 'open' },
+    { text: '● Open to remote product engineering & SaaS roles', cls: 'open' },
   ],
   contact: [
     { label: 'hello@ksatriabintangsamudra.com', href: 'mailto:hello@ksatriabintangsamudra.com' },
