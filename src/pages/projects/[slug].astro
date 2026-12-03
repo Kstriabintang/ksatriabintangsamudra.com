@@ -78,6 +78,22 @@ const GALLERIES: Record<string, { title: string; lead: string; items: GalleryIte
       },
     ],
   },
+  'pg-scam-investigation': {
+    title: 'A closer look',
+    lead: 'Two of the evidence cards from the public repository, built from the captured files.',
+    items: [
+      {
+        src: '/images/shots/pg-scam-investigation/gallery-traits.jpg',
+        alt: 'Table comparing the hidden-iframe loader with published descriptions of the Coruna iOS exploit-kit framework, trait by trait',
+        caption: 'The hidden iframe, trait by trait: twelve matches with the published descriptions, one "consistent", and the differences and the parts not observed listed beside them.',
+      },
+      {
+        src: '/images/shots/pg-scam-investigation/gallery-ticker.jpg',
+        alt: 'Excerpt of the public API response showing referral-reward notices repeating the same grades in a fixed order',
+        caption: 'The "referral reward" ticker from the public API: 205 undated notices that cycle through the same grades in a fixed order, which is what generated social proof looks like.',
+      },
+    ],
+  },
 };
 const gallery = GALLERIES[project.id];
 const showcaseHost = SHOTS[project.id];

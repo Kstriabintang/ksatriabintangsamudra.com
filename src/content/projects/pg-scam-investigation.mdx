@@ -1,0 +1,44 @@
+---
+title: Job-Deposit Scam Investigation
+summary: A passive investigation of "PG / The Palate Global", a pay-to-join job scheme aimed at Indonesia — 14 domains tied to one nameserver pair, a hidden iframe to an iOS exploit-framework host, and a hashed evidence set behind reports to regulators, registrars and hosts.
+category: security
+metric: 14 domains mapped
+tags: [OSINT, Fraud Investigation, Static Analysis, Abuse Reporting]
+cover:
+  gradient: ['#1e293b', '#0b1220']
+  icon: shield
+links:
+  source: https://github.com/Kstriabintang/tpg199-scam-investigation
+status: Reports filed, replies logged
+year: 2026
+metrics:
+  - label: Domains on one nameserver pair
+    value: 14
+  - label: Evidence files hashed
+    value: 48
+  - label: Framework traits matched
+    value: 12
+stack: [Passive DNS, WHOIS / RDAP, Static JavaScript analysis, urlscan.io, Wayback Machine, SHA-256 manifests]
+featured: true
+order: 7
+---
+
+## The Challenge
+
+In December 2026 someone close to me joined "PG / The Palate Global", a mobile web app at `tpg199.com` that "hires" Indonesians as permanent employees. To get a position you first pay a "Jaminan Kerja" (job guarantee) deposit, and the scheme's own handbook promises a junior grade Rp 49,275,000 a year on a Rp 4,560,000 deposit. Arguing about it would not help anyone. I wanted evidence that a regulator, a registrar or a hosting provider could check for themselves.
+
+## My Approach
+
+I worked as an **anonymous visitor only**: no account, no login, nothing submitted to the scheme. I read the app's JavaScript bundle and its public API responses, mapped the domains through WHOIS, RDAP, DNS and shared nameservers, and hashed every capture so anyone can verify it later.
+
+The code and the API gave the scheme away. The bundle holds the pay-to-join message and rewards for recruiting, and the "referral reward" ticker on the home page is 205 undated entries that cycle through the same grades in a fixed order. Fourteen domains sit on one Cloudflare nameserver pair, four of them registered within six seconds, and two sibling sites return the same page as the main site, byte for byte.
+
+The app also embeds a **hidden 0×0 iframe**. I decoded what it serves statically, without executing it: an obfuscated framework that matches the published descriptions of the "Coruna" iOS exploit kit on twelve traits. The write-up says exactly that and no more — no exploit was run or retrieved, so infection is not claimed, and the loader itself is not published.
+
+Where a statement is an assessment rather than an observation, it is marked as one. Names of individuals are redacted, and a differently branded site that shares the iframe is described as that, not as the same operation.
+
+## The Results
+
+A public repository with the evidence and its SHA-256 manifest, an indicator list, a 14-page report and a guide for victims in Indonesian. Reports went to Indonesia's Komdigi and OJK, to the registrars, and to Cloudflare, AWS, Alibaba Cloud, Google Safe Browsing and Netcraft, with a takedown log that records every reply — including the automated "no threats found" ones and why scanners built for credential phishing miss a scheme like this.
+
+Other people's urlscan.io scans, my own two, and Wayback Machine snapshots now hold independent, dated copies. As of 3 December 2026 the main sites were still online; the log is updated as replies arrive.
