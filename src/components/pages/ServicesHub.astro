@@ -1,0 +1,76 @@
+---
+// /services/ and /id/jasa/
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages/_services.scss';
+import '../../styles/pages/_service-detail.scss';
+import { site } from '../../data/site';
+import { groups, planPrice, servicePath, services } from '../../data/services';
+import type { Lang } from '../../i18n/routes';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = {
+  en: {
+    title: 'Services: Websites, Apps, Bots & AI', description: 'Websites, online stores, apps, Telegram and WhatsApp bots, AI and CLI tools, with clear starting prices. Free first talk, fixed written quote.',
+    h1: 'Work with me', lede: 'I build websites, apps, bots and automation that hold up in production. You get a written plan first, a fixed price, and one engineer who owns every decision.',
+    ask: 'Ask on WhatsApp', msg: 'Hi Bintang, I would like to talk about a project.', prices: 'See all prices', pricesHref: '/pricing/', mail: 'Email me',
+    proof: [['15+', 'Live products I built and still operate'], ['30+', 'Public repositories, so you can read the code before you hire'], ['QRIS', 'Automatic payments for stores and bots'], ['Open', 'Most case studies link to a live site or public code']],
+    how: 'How it works', steps: [['Free first talk.', 'You describe the problem, I tell you honestly whether I am the right fit.'], ['Written quote.', 'Fixed scope, fixed price and a finish date. No open-ended hourly billing.'], ['The work.', 'You follow the progress on a preview address and get a written handover at the end.']],
+    note: 'Not sure which service fits? Write to', tail: 'and describe what is getting in the way.',
+  },
+  id: {
+    title: 'Jasa Website, Aplikasi, Bot, dan AI', description: 'Jasa pembuatan website, toko online, aplikasi, bot Telegram dan WhatsApp, AI, dan tools CLI. Harga jelas, konsultasi awal gratis, untuk seluruh Indonesia.',
+    h1: 'Jasa website, aplikasi, bot, dan AI', lede: 'Saya membuat website, aplikasi, bot, dan otomasi yang benar-benar dipakai. Rencananya tertulis di awal, harganya tetap, dan Anda berurusan langsung dengan orang yang mengerjakannya.',
+    ask: 'Tanya lewat WhatsApp', msg: 'Halo Bintang, saya mau tanya soal proyek.', prices: 'Lihat semua harga', pricesHref: '/id/harga/', mail: 'Kirim email',
+    proof: [['15+', 'Produk aktif yang saya buat dan masih saya jalankan'], ['30+', 'Repo publik, jadi kodenya bisa dinilai sebelum memesan'], ['QRIS', 'Pembayaran otomatis untuk toko dan bot'], ['Terbuka', 'Sebagian besar studi kasus punya situs aktif atau kode publik']],
+    how: 'Cara kerjanya', steps: [['Obrolan pertama gratis.', 'Anda ceritakan masalahnya, saya katakan terus terang apakah saya orang yang tepat.'], ['Penawaran tertulis.', 'Cakupan, harga, dan tanggal selesainya tetap. Tidak ada hitungan per jam yang membengkak.'], ['Pengerjaan.', 'Perkembangannya bisa dilihat di alamat pratinjau, dan di akhir ada catatan serah terima.']],
+    note: 'Belum yakin butuh yang mana? Tulis ke', tail: 'dan ceritakan apa yang sedang menghambat.',
+  },
+}[lang];
+const wa = `${site.socials.whatsapp}?text=${encodeURIComponent(t.msg)}`;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: t.h1, inLanguage: lang,
+  itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s[lang].label, url: new URL(servicePath(s, lang), site.url).toString() })),
+};
+---
+
+<BaseLayout title={t.title} description={t.description} jsonLd={jsonLd}>
+  <section class="services-page svc-left" id="main-content">
+    <div class="services-page__container services-page__container--wide">
+      <header class="services-page__hero">
+        <h1>{t.h1}</h1>
+        <p class="services-page__lede">{t.lede}</p>
+        <div class="services-page__cta-row">
+          <a class="services-page__btn services-page__btn--primary" href={wa} target="_blank" rel="noopener">{t.ask}</a>
+          <a class="services-page__btn services-page__btn--secondary" href={t.pricesHref}>{t.prices}</a>
+        </div>
+      </header>
+
+      <div class="services-page__proof">
+        {t.proof.map(([v, l]) => (
+          <div class="services-page__proof-item"><span class="services-page__proof-value">{v}</span><span class="services-page__proof-label">{l}</span></div>
+        ))}
+      </div>
+
+      {groups.map((g) => (
+        <div class="svc-section">
+          <h2>{g[lang]}</h2>
+          <ul class="svc-related svc-related--wide">
+            {services.filter((s) => s.group === g.key).map((s) => (
+              <li><a href={servicePath(s, lang)}>{s[lang].label}<em>{planPrice(s, 0, lang)}</em><span>{s[lang].lede}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="services-page__how">
+        <h2>{t.how}</h2>
+        <ol>{t.steps.map(([a, b]) => <li><strong>{a}</strong> {b}</li>)}</ol>
+      </div>
+
+      <div class="services-page__cta services-page__cta--bottom">
+        <a class="services-page__btn services-page__btn--primary" href={wa} target="_blank" rel="noopener">{t.ask}</a>
+        <p class="services-page__cta-note">{t.note} <a href={`mailto:${site.email}`}>{site.email}</a> {t.tail}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

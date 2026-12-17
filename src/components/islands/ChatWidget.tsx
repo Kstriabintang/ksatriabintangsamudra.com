@@ -18,9 +18,24 @@ interface Message {
 
 const LEAD_KEY = 'kb_chat_lead';
 const MSG_KEY = 'kb_chat_messages';
-const GREETING =
-  "Hey! I'm Bintang's AI assistant, powered by a real LLM. Ask me anything about Bintang's projects, stack, experience — or how to get in touch.";
-const SUGGESTIONS = ['What are you building right now?', 'Tell me about CoalTrack', 'Open to remote work?', 'What is your tech stack?'];
+const TEXT = {
+  en: {
+    greeting: "Hey! I'm Bintang's AI assistant, powered by a real LLM. Ask me anything about Bintang's projects, services, prices, experience — or how to get in touch.",
+    suggestions: ['What are you building right now?', 'What does a website cost?', 'Open to remote work?'],
+    errName: 'Please enter your name', errContact: 'Please enter your email or phone', errValid: 'Please enter a valid email or phone number',
+    open: 'Ask me anything', openLabel: "Ask me anything — chat with Bintang's AI assistant", dialog: "Chat with Bintang's AI assistant", title: 'Bintang’s AI', close: 'Close chat',
+    before: 'Before we chat...', info: 'Drop your info so Bintang can follow up if needed!', name: 'Your name', contact: 'Email or phone number', start: 'Start Chatting',
+    copy: 'Copy message', typing: 'Assistant is typing', askMe: 'Ask me', thinking: 'Thinking...', ask: 'Ask me anything...', message: 'Message', send: 'Send message',
+  },
+  id: {
+    greeting: 'Halo! Saya asisten AI Bintang. Silakan tanya soal jasa, harga, proyek, pengalaman, atau cara menghubungi Bintang.',
+    suggestions: ['Berapa harga bikin website?', 'Bisa bikin bot WhatsApp?', 'Cara pesannya bagaimana?'],
+    errName: 'Tulis nama Anda dulu', errContact: 'Tulis email atau nomor HP Anda', errValid: 'Email atau nomor HP ini sepertinya salah',
+    open: 'Tanya apa saja', openLabel: 'Tanya apa saja ke asisten AI Bintang', dialog: 'Chat dengan asisten AI Bintang', title: 'AI Bintang', close: 'Tutup chat',
+    before: 'Sebelum mulai', info: 'Tinggalkan kontak, supaya Bintang bisa menghubungi Anda kalau perlu.', name: 'Nama Anda', contact: 'Email atau nomor HP', start: 'Mulai chat',
+    copy: 'Salin pesan', typing: 'Asisten sedang mengetik', askMe: 'Coba tanya', thinking: 'Sebentar...', ask: 'Tanya apa saja...', message: 'Pesan', send: 'Kirim pesan',
+  },
+};
 
 const read = <T,>(key: string): T | null => {
   try {
@@ -134,7 +149,8 @@ async function streamChat(
   if (!got) throw new Error('empty stream');
 }
 
-export default function ChatWidget() {
+export default function ChatWidget({ lang = 'en' }: { lang?: 'en' | 'id' }) {
+  const t = TEXT[lang];
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [lead, setLead] = useState<Lead | null>(null);
@@ -171,8 +187,8 @@ export default function ChatWidget() {
     setTyping(true);
     window.setTimeout(() => {
       setTyping(false);
-      setMessages((m) => (m.length ? m : [{ id: uid(), sender: 'bot', text: GREETING, timestamp: time() }]));
-      setSuggestions(SUGGESTIONS.slice(0, 3));
+      setMessages((m) => (m.length ? m : [{ id: uid(), sender: 'bot', text: t.greeting, timestamp: time() }]));
+      setSuggestions(t.suggestions);
     }, 800);
   }, []);
 
@@ -206,11 +222,11 @@ export default function ChatWidget() {
     e.preventDefault();
     const name = leadName.trim();
     const contact = leadContact.trim();
-    if (!name) return setLeadError('Please enter your name');
-    if (!contact) return setLeadError('Please enter your email or phone');
+    if (!name) return setLeadError(t.errName);
+    if (!contact) return setLeadError(t.errContact);
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
     const isPhone = /^\+?[\d\s()-]{7,}$/.test(contact);
-    if (!isEmail && !isPhone) return setLeadError('Please enter a valid email or phone number');
+    if (!isEmail && !isPhone) return setLeadError(t.errValid);
     const next = { name: name.slice(0, 80), contact: contact.slice(0, 120) };
     setLeadError('');
     setLead(next);
@@ -290,21 +306,21 @@ export default function ChatWidget() {
         type="button"
         className={`ai-chat__trigger ${open ? 'ai-chat__trigger--hidden' : ''}`}
         onClick={openChat}
-        aria-label="Ask me anything — chat with Bintang's AI assistant"
+        aria-label={t.openLabel}
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
-        <span className="ai-chat__trigger-label">Ask me anything</span>
+        <span className="ai-chat__trigger-label">{t.open}</span>
       </button>
 
-      <div className={`ai-chat ${open ? 'ai-chat--open' : ''}`} role="dialog" aria-label="Chat with Bintang's AI assistant" aria-hidden={!open}>
+      <div className={`ai-chat ${open ? 'ai-chat--open' : ''}`} role="dialog" aria-label={t.dialog} aria-hidden={!open}>
         <div className="ai-chat__header">
           <div className="ai-chat__header-info">
             <img className="ai-chat__avatar" src="/images/profile.jpg" alt="Ksatria Bintang Samudra" width="40" height="40" />
             <div className="ai-chat__header-text">
               <span className="ai-chat__header-name">
-                Bintang’s AI<span className="ai-chat__ai-badge">LLM</span>
+                {t.title}<span className="ai-chat__ai-badge">LLM</span>
               </span>
               <span className="ai-chat__header-status">
                 <span className="ai-chat__status-dot" />
@@ -312,7 +328,7 @@ export default function ChatWidget() {
               </span>
             </div>
           </div>
-          <button type="button" className="ai-chat__close" onClick={() => setOpen(false)} aria-label="Close chat" tabIndex={open ? 0 : -1}>
+          <button type="button" className="ai-chat__close" onClick={() => setOpen(false)} aria-label={t.close} tabIndex={open ? 0 : -1}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
@@ -329,29 +345,29 @@ export default function ChatWidget() {
                   <circle cx="12" cy="7" r="4" />
                 </svg>
               </div>
-              <h3 className="ai-chat__lead-title">Before we chat...</h3>
-              <p className="ai-chat__lead-subtitle">Drop your info so Bintang can follow up if needed!</p>
+              <h3 className="ai-chat__lead-title">{t.before}</h3>
+              <p className="ai-chat__lead-subtitle">{t.info}</p>
               <form onSubmit={submitLead} noValidate>
                 <input
                   ref={nameRef}
                   className="ai-chat__lead-input"
                   type="text"
-                  placeholder="Your name"
+                  placeholder={t.name}
                   value={leadName}
                   onChange={(e) => setLeadName(e.target.value)}
                   autoComplete="name"
-                  aria-label="Your name"
+                  aria-label={t.name}
                   maxLength={80}
                   tabIndex={open ? 0 : -1}
                 />
                 <input
                   className="ai-chat__lead-input"
                   type="text"
-                  placeholder="Email or phone number"
+                  placeholder={t.contact}
                   value={leadContact}
                   onChange={(e) => setLeadContact(e.target.value)}
                   autoComplete="email"
-                  aria-label="Email or phone number"
+                  aria-label={t.contact}
                   maxLength={120}
                   tabIndex={open ? 0 : -1}
                 />
@@ -361,7 +377,7 @@ export default function ChatWidget() {
                   </p>
                 )}
                 <button type="submit" className="ai-chat__lead-submit" tabIndex={open ? 0 : -1}>
-                  Start Chatting
+                  {t.start}
                 </button>
               </form>
             </div>
@@ -375,7 +391,7 @@ export default function ChatWidget() {
                   {m.streaming && <span className="ai-chat__cursor" />}
                   {!m.streaming && m.text && <span className="ai-chat__timestamp">{m.timestamp}</span>}
                   {m.sender === 'bot' && !m.streaming && m.text && (
-                    <button className={`ai-chat__copy${copied === m.id ? ' ai-chat__copy--done' : ''}`} onClick={() => copy(m)} aria-label="Copy message" type="button">
+                    <button className={`ai-chat__copy${copied === m.id ? ' ai-chat__copy--done' : ''}`} onClick={() => copy(m)} aria-label={t.copy} type="button">
                       {copied === m.id ? (
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <polyline points="20 6 9 17 4 12" />
@@ -391,7 +407,7 @@ export default function ChatWidget() {
                 </div>
               ))}
               {typing && (
-                <div className="ai-chat__bubble ai-chat__bubble--bot ai-chat__bubble--typing" aria-label="Assistant is typing">
+                <div className="ai-chat__bubble ai-chat__bubble--bot ai-chat__bubble--typing" aria-label={t.typing}>
                   <span />
                   <span />
                   <span />
@@ -399,7 +415,7 @@ export default function ChatWidget() {
               )}
               {suggestions.length > 0 && !typing && !busy && (
                 <div className="ai-chat__suggestions">
-                  <span className="ai-chat__suggestions-label">Ask me</span>
+                  <span className="ai-chat__suggestions-label">{t.askMe}</span>
                   {suggestions.map((s) => (
                     <button key={s} type="button" className="ai-chat__suggestion" onClick={() => send(s)}>
                       {s}
@@ -421,10 +437,10 @@ export default function ChatWidget() {
                     void send();
                   }
                 }}
-                placeholder={busy ? 'Thinking...' : 'Ask me anything...'}
+                placeholder={busy ? t.thinking : t.ask}
                 disabled={busy}
                 maxLength={2000}
-                aria-label="Message"
+                aria-label={t.message}
                 tabIndex={open ? 0 : -1}
               />
               <button
@@ -432,7 +448,7 @@ export default function ChatWidget() {
                 className="ai-chat__send"
                 onClick={() => void send()}
                 disabled={!input.trim() || busy}
-                aria-label="Send message"
+                aria-label={t.send}
                 tabIndex={open ? 0 : -1}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

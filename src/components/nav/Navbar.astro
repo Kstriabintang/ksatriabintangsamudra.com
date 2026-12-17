@@ -1,10 +1,24 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { navGroups } from '../../data/nav';
+import { navGroups as navEn } from '../../data/nav';
+import { navGroupsId } from '../../data/id/nav';
+import { langOf, localize, switchHref } from '../../i18n/routes';
 import { site } from '../../data/site';
 
 const path = Astro.url.pathname;
-const isCurrent = (hrefs: string[]) => hrefs.some((h) => !h.startsWith('http') && h !== '/' && path.startsWith(h.split('#')[0]) && h.split('#')[0] !== '/');
+const lang = langOf(path);
+const tr = <T extends { href: string }>(items: T[]) => items.map((i) => ({ ...i, href: localize(i.href, lang) }));
+const navGroups = (lang === 'id' ? navGroupsId : navEn).map((g) => ({
+  ...g,
+  items: g.items && tr(g.items),
+  columns: g.columns?.map((c) => ({ ...c, items: tr(c.items) })),
+}));
+const t = {
+  en: { search: 'Search', talk: "Let's talk", home: 'home', switchLabel: 'Baca dalam bahasa Indonesia', other: 'id', code: 'ID' },
+  id: { search: 'Cari', talk: 'Hubungi saya', home: 'beranda', switchLabel: 'Read in English', other: 'en', code: 'EN' },
+}[lang];
+const isHome = (h: string) => ['/', '/id/'].includes(h.split('#')[0]);
+const isCurrent = (hrefs: string[]) => hrefs.some((h) => !h.startsWith('http') && !isHome(h) && path.startsWith(h.split('#')[0]));
 ---
 
 <nav class="navbar-custom" id="site-nav" aria-label="Primary">
@@ -13,7 +27,7 @@ const isCurrent = (hrefs: string[]) => hrefs.some((h) => !h.startsWith('http') &
       <button class="navbar-custom__hamburger" type="button" id="site-nav-hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav-drawer">
         <span></span><span></span><span></span>
       </button>
-      <a class="navbar-custom__logo" href="/" aria-label={`${site.name} — home`}>
+      <a class="navbar-custom__logo" href={localize('/', lang)} aria-label={`${site.name} — ${t.home}`}>
         <svg class="navbar-custom__mark" width="24" height="24" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <defs><linearGradient id="kb-mark" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#02aab0" /><stop offset="1" stop-color="#00cdac" /></linearGradient></defs>
           <path d="M50 3C53.5 33 66 46.5 97 50C66 53.5 53.5 66 50 97C46.5 66 33 53.5 3 50C33 46.5 46.5 33 50 3Z" fill="url(#kb-mark)" />
@@ -22,7 +36,7 @@ const isCurrent = (hrefs: string[]) => hrefs.some((h) => !h.startsWith('http') &
       </a>
       <button class="navbar-custom__search" type="button" id="site-search-btn" aria-label="Search the site — press Command K" data-open-palette>
         <Icon name="search" size={16} />
-        <span class="navbar-custom__search-label">Search</span>
+        <span class="navbar-custom__search-label">{t.search}</span>
         <kbd class="navbar-custom__search-kbd">⌘K</kbd>
       </button>
     </div>
@@ -103,11 +117,12 @@ const isCurrent = (hrefs: string[]) => hrefs.some((h) => !h.startsWith('http') &
           );
         })}
         <li class="navbar-custom__cta-item">
-          <a class="navbar-custom__cta" href="/#contact">Let's talk</a>
+          <a class="navbar-custom__cta" href={localize('/#contact', lang)}>{t.talk}</a>
         </li>
       </ul>
 
       <div class="navbar-custom__utils">
+        <a class="lang-switch" href={switchHref(path)} hreflang={t.other} lang={t.other} aria-label={t.switchLabel} title={t.switchLabel}>{t.code}</a>
         <button class="navbar-custom__terminal-btn" type="button" id="site-terminal-btn" aria-label="Open terminal" data-open-terminal>&gt;_</button>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle colour theme">
           <span class="theme-toggle__icon" data-theme-icon>

@@ -4,6 +4,12 @@ import SectionHead from '../ui/SectionHead.astro';
 import ProjectCard from '../projects/ProjectCard.astro';
 import Icon from '../ui/Icon.astro';
 import { getProjects, categoryLabels, filterOrder } from '../projects/projects';
+import { categoryLabelsId } from '../../data/id/projects';
+import { langOf, localize } from '../../i18n/routes';
+
+const lang = langOf(Astro.url.pathname);
+const labels: Record<string, string> = lang === 'id' ? categoryLabelsId : categoryLabels;
+const t = lang === 'id' ? { lead: 'Hasil', em: 'kerja', filter: 'Saring menurut jenis', all: 'Semua', see: (n: number) => `Lihat semua ${n} proyek` } : { lead: 'Selected', em: 'work', filter: 'Filter projects by category', all: 'All', see: (n: number) => `See all ${n} projects` };
 
 const all = await getProjects();
 const projects = all.filter((p) => p.data.featured);
@@ -14,12 +20,12 @@ const filters = filterOrder.filter((c) => used.has(c));
 
 <section id="projects">
   <div class="container">
-    <SectionHead num="04" lead="Selected" em="work" />
+    <SectionHead num="04" lead={t.lead} em={t.em} />
 
-    <div class="projects-v2__filters" role="group" aria-label="Filter projects by category" data-project-filters>
-      <button type="button" class="projects-v2__filter projects-v2__filter--active" data-filter="all" aria-pressed="true">All</button>
+    <div class="projects-v2__filters" role="group" aria-label={t.filter} data-project-filters>
+      <button type="button" class="projects-v2__filter projects-v2__filter--active" data-filter="all" aria-pressed="true">{t.all}</button>
       {filters.map((c) => (
-        <button type="button" class="projects-v2__filter" data-filter={c} aria-pressed="false">{categoryLabels[c]}</button>
+        <button type="button" class="projects-v2__filter" data-filter={c} aria-pressed="false">{labels[c]}</button>
       ))}
     </div>
 
@@ -32,8 +38,8 @@ const filters = filterOrder.filter((c) => used.has(c));
     </div>
 
     <div class="projects-v2__all">
-      <a href="/projects/" class="projects-v2__all-link">
-        See all {total} projects
+      <a href={localize('/projects/', lang)} class="projects-v2__all-link">
+        {t.see(total)}
         <Icon name="arrow-right" size={18} />
       </a>
     </div>

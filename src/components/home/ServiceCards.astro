@@ -1,0 +1,27 @@
+---
+// Home section: every service with its starting price.
+import '../../styles/pages/_service-detail.scss';
+import { planPrice, servicePath, services } from '../../data/services';
+import { langOf, localize } from '../../i18n/routes';
+
+const lang = langOf(Astro.url.pathname);
+const t = lang === 'id'
+  ? { eyebrow: 'Jasa', lead: 'Yang bisa saya', em: 'kerjakan untuk Anda', sub: 'Harga mulai untuk tiap jasa. Harga pastinya tertulis di penawaran, jadi tidak ada biaya kejutan.', all: 'Daftar harga lengkap' }
+  : { eyebrow: 'Services', lead: 'What I can', em: 'build for you', sub: 'Starting prices per service. The final price is in a written quote, so there are no surprises.', all: 'Full price list' };
+---
+
+<section id="services" class="pg-section pg-section--home">
+  <div class="pg-section__container">
+    <header class="pg-section__head">
+      <p class="pg-section__eyebrow">{t.eyebrow}</p>
+      <h2 class="pg-section__title">{t.lead} <em>{t.em}</em></h2>
+      <p class="pg-section__sub">{t.sub}</p>
+    </header>
+    <ul class="svc-related svc-related--wide svc-home">
+      {services.map((s) => (
+        <li><a href={servicePath(s, lang)}>{s[lang].label}<em>{planPrice(s, 0, lang)}</em><span>{s[lang].lede}</span></a></li>
+      ))}
+    </ul>
+    <a class="pg-band__all svc-home__all" href={localize('/pricing/', lang)}>{t.all} →</a>
+  </div>
+</section>

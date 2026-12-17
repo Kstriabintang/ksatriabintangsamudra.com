@@ -1,4 +1,5 @@
 // Build-time search index for the ⌘K command palette.
+import { services, servicePath } from '../data/services';
 import type { APIRoute } from 'astro';
 import { navGroups } from '../data/nav';
 import { site } from '../data/site';
@@ -19,6 +20,10 @@ const pages: SearchItem[] = [
   { title: 'Projects', href: '/projects/', kind: 'Page', keywords: 'work case studies portfolio shipped' },
   { title: 'Live Demos', href: '/demos/', kind: 'Page', keywords: 'try apps demo login coaltrack venwave lavelle makmur vensix palmtrack playground' },
   { title: 'Services', href: '/services/', kind: 'Page', keywords: 'hire work with me consulting freelance' },
+  { title: 'Pricing', href: '/pricing/', kind: 'Page', keywords: 'price cost quote rates' },
+  { title: 'Harga jasa', href: '/id/harga/', kind: 'Page', keywords: 'harga biaya tarif jasa website aplikasi bot indonesia' },
+  { title: 'Beranda (Bahasa Indonesia)', href: '/id/', kind: 'Page', keywords: 'indonesia bahasa beranda' },
+  ...services.flatMap((s): SearchItem[] => (['en', 'id'] as const).map((l) => ({ title: s[l].h1, href: servicePath(s, l), kind: 'Page', keywords: `${s[l].label} ${s.tech.join(' ')}` }))),
   { title: 'About', href: '/about/', kind: 'Page', keywords: 'bio who story' },
   { title: 'Uses', href: '/uses/', kind: 'Page', keywords: 'gear setup stack tools hardware' },
   { title: 'Resume', href: '/resume/', kind: 'Page', keywords: 'cv experience credentials pdf' },

@@ -2,13 +2,18 @@
 // Home "Selected work" card — gradient placeholder, impact badge, tags and link row.
 import Icon from '../ui/Icon.astro';
 import { heroGradient, primaryLink, projectPoster, type Project } from './projects';
+import { projectsId } from '../../data/id/projects';
+import { langOf } from '../../i18n/routes';
 
 interface Props {
   project: Project;
 }
 
 const { project } = Astro.props;
-const { title, summary, metric, tags, cover, links } = project.data;
+const lang = langOf(Astro.url.pathname);
+const { title, tags, cover, links } = project.data;
+const { summary, metric } = lang === 'id' ? projectsId[project.id] : project.data;
+const t = lang === 'id' ? { study: 'Baca studi kasus (Inggris)', source: 'Kode' } : { study: 'View Case Study', source: 'Source' };
 const href = `/projects/${project.id}/`;
 const primary = primaryLink(project);
 const poster = projectPoster(project);
@@ -36,7 +41,7 @@ const poster = projectPoster(project);
     </div>
     <div class="project-card__links">
       <a class="project-card__link project-card__link--case" href={href}>
-        View Case Study
+        {t.study}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
       </a>
       {primary && (
@@ -47,7 +52,7 @@ const poster = projectPoster(project);
       )}
       {links.source && (
         <a class="project-card__link project-card__link--secondary" href={links.source} target="_blank" rel="noopener noreferrer">
-          Source
+          {t.source}
         </a>
       )}
     </div>

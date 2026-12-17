@@ -7,7 +7,7 @@ export interface PlaygroundTool {
   href: string;
   poster: string;
   emoji: string;
-  badge?: 'Live' | 'New' | 'Maintenance';
+  badge?: 'Live' | 'New' | 'Aktif' | 'Baru';
   ctaLabel?: string;
   login?: { email: string; password: string };
 }
@@ -157,8 +157,8 @@ export const playground: Playground = {
           href: '/demos/',
           poster: '/images/tools/venwave.jpg',
           emoji: '🎧',
-          badge: 'Maintenance',
-          ctaLabel: 'See status',
+          badge: 'Live',
+          ctaLabel: 'See the demo',
         },
       ],
     },

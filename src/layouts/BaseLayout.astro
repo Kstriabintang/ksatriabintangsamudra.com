@@ -6,7 +6,8 @@ import CommandPalette from '../components/islands/CommandPalette';
 import Terminal from '../components/islands/Terminal';
 import ChatWidget from '../components/islands/ChatWidget';
 import { site } from '../data/site';
-import { metaDescriptions } from '../data/meta';
+import { metaDescriptions, metaTitles } from '../data/meta';
+import { alternates, langOf } from '../i18n/routes';
 
 interface Props {
   title?: string;
@@ -36,10 +37,13 @@ const viewportContent = lockZoom
   ? 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'
   : 'width=device-width, initial-scale=1';
 
-// Search results cut titles around 60–65 characters, so long titles drop the name suffix.
+// Search results cut titles around 60 characters, so long titles drop the name suffix.
 const fullTitle = title ? `${title} — ${site.name}` : site.title;
-const pageTitle = title && fullTitle.length > 65 ? title : fullTitle;
+const pageTitle = metaTitles[Astro.url.pathname] ?? (title && fullTitle.length > 60 ? title : fullTitle);
 const description = metaDescriptions[Astro.url.pathname] ?? pageDescription;
+// Language comes from the address: /id/… is Indonesian, everything else English.
+const lang = langOf(Astro.url.pathname);
+const alt = alternates(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogImage = new URL(image, site.url).toString();
 
@@ -92,14 +96,14 @@ const websiteLd = {
   '@id': `${site.url}/#website`,
   name: site.name,
   url: site.url,
-  inLanguage: 'en',
+  inLanguage: ['en', 'id'],
   publisher: { '@id': `${site.url}/#person` },
 };
 const ldBlocks = [personLd, orgLd, websiteLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content={viewportContent} />
@@ -110,6 +114,13 @@ const ldBlocks = [personLd, orgLd, websiteLd, ...(jsonLd ? (Array.isArray(jsonLd
     <meta name="theme-color" content="#02aab0" />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     {!noindex && <link rel="canonical" href={canonical} />}
+    {alt && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(alt.en, site.url).toString()} />
+        <link rel="alternate" hreflang="id" href={new URL(alt.id, site.url).toString()} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alt.en, site.url).toString()} />
+      </>
+    )}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -125,7 +136,7 @@ const ldBlocks = [personLd, orgLd, websiteLd, ...(jsonLd ? (Array.isArray(jsonLd
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
@@ -154,7 +165,7 @@ const ldBlocks = [personLd, orgLd, websiteLd, ...(jsonLd ? (Array.isArray(jsonLd
     {ldBlocks.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{lang === 'id' ? 'Langsung ke isi' : 'Skip to content'}</a>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <Navbar />
     <main id="main">
@@ -163,7 +174,7 @@ const ldBlocks = [personLd, orgLd, websiteLd, ...(jsonLd ? (Array.isArray(jsonLd
     <Footer />
     <CommandPalette client:idle />
     <Terminal client:idle />
-    <ChatWidget client:idle />
+    <ChatWidget client:idle lang={lang} />
     <script>
       import '../scripts/global';
     </script>

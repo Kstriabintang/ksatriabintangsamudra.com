@@ -1,9 +1,14 @@
 ---
-import { currently } from '../../data/about';
+import { currently as currentlyEn } from '../../data/about';
+import { currentlyId } from '../../data/id/home';
+import { langOf } from '../../i18n/routes';
+
+const lang = langOf(Astro.url.pathname);
+const currently = lang === 'id' ? currentlyId : currentlyEn;
 // Two identical tracks make the marquee loop seamlessly; the copy is hidden from assistive tech.
 ---
 
-<div class="currently-section" aria-label="What I'm up to right now">
+<div class="currently-section" aria-label={lang === 'id' ? 'Kegiatan saya sekarang' : "What I'm up to right now"}>
   <div class="currently-marquee">
     {[false, true].map((duplicate) => (
       <div class="currently-track" aria-hidden={duplicate ? 'true' : undefined}>

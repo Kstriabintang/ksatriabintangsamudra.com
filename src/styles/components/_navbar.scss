@@ -147,3 +147,10 @@ html:not([data-theme='dark']) .theme-toggle__moon {
     z-index: 999;
   }
 }
+
+// Language switch: shows the language you can switch to.
+.lang-switch {display:inline-flex; align-items:center; justify-content:center; height:36px; min-width:36px; padding:0 .8rem; border:1px solid rgba(255,255,255,.2); border-radius:18px; color:#ffffffb3; font-size:1.25rem; font-weight:700; letter-spacing:.04em; text-decoration:none; transition:color .3s ease,border-color .3s ease,background .3s ease}
+.lang-switch:hover {color:#fff; border-color:#ffffff80; background:#ffffff1a}
+.lang-switch:focus-visible {outline:2px solid #00cdac; outline-offset:2px}
+html:not([data-theme=dark]) .lang-switch {border-color:#37415133; color:#374151}
+html:not([data-theme=dark]) .lang-switch:hover {color:#1f2937; border-color:#37415159; background:#3741510f}

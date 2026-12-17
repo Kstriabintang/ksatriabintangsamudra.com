@@ -1,8 +1,20 @@
 ---
 import SectionHead from '../ui/SectionHead.astro';
-import { travel } from '../../data/travel';
+import { travel as travelEn } from '../../data/travel';
+import { travelId } from '../../data/id/home';
+import { langOf } from '../../i18n/routes';
 
-const cityLabel = (n: number) => `${n} ${n === 1 ? 'city' : 'cities'}`;
+const lang = langOf(Astro.url.pathname);
+const travel = lang === 'id'
+  ? {
+      ...travelEn,
+      ...travelId,
+      places: travelEn.places.map((p) => ({ ...p, memory: travelId.memory[p.id] ?? p.memory, note: p.note && 'Rumah' })),
+      stats: travelEn.stats.map((s, i) => ({ ...s, label: travelId.stats[i] })),
+    }
+  : travelEn;
+
+const cityLabel = (n: number) => (lang === 'id' ? `${n} kota` : `${n} ${n === 1 ? 'city' : 'cities'}`);
 // One marker per city; the home base gets a larger dot and is the globe's starting view.
 const markers = travel.places.flatMap((p) =>
   p.spots.map((s) => ({ location: [s.lat, s.lng], size: s.home ? 0.08 : 0.045 })),

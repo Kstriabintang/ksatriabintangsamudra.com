@@ -9,7 +9,12 @@ export type NavIcon =
   | 'user'
   | 'cpu'
   | 'github'
-  | 'mail';
+  | 'mail'
+  | 'bot'
+  | 'layers'
+  | 'globe'
+  | 'credit-card'
+  | 'check';
 
 export interface NavCard {
   label: string;
@@ -39,6 +44,7 @@ export const navGroups: NavGroup[] = [
       { label: 'Projects', desc: 'Case studies & shipped', href: '/projects/', icon: 'folder' },
       { label: 'Live Demos', desc: 'Open & try my apps now', href: '/demos/', icon: 'sparkles', badge: 'New' },
       { label: 'Services', desc: 'What I build for clients', href: '/services/', icon: 'briefcase' },
+      { label: 'Pricing', desc: 'Starting prices per service', href: '/pricing/', icon: 'credit-card' },
       { label: 'Hire Me', desc: 'Availability & how to hire', href: '/hire-me/', icon: 'mail' },
       { label: 'Resume', desc: 'Experience & credentials', href: '/resume/', icon: 'file' },
       { label: 'GitHub', desc: '30+ public repositories', href: 'https://github.com/Kstriabintang', icon: 'github', external: true },
@@ -101,6 +107,7 @@ export const footerColumns = [
       { label: 'Projects', href: '/projects/' },
       { label: 'Live Demos', href: '/demos/' },
       { label: 'Services', href: '/services/' },
+      { label: 'Pricing', href: '/pricing/' },
       { label: 'Hire Me', href: '/hire-me/' },
       { label: 'Resume', href: '/resume/' },
     ],

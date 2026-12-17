@@ -1,8 +1,14 @@
 ---
 import Icon from './ui/Icon.astro';
-import { footerColumns } from '../data/nav';
+import { footerColumns as footerEn } from '../data/nav';
+import { footerColumnsId } from '../data/id/nav';
+import { langOf, localize } from '../i18n/routes';
 import { site } from '../data/site';
 
+const lang = langOf(Astro.url.pathname);
+const footerColumns = lang === 'id' ? footerColumnsId : footerEn;
+const tagline = lang === 'id' ? 'Membuat sistem sungguhan dari garis khatulistiwa.' : site.footerTagline;
+const note = lang === 'id' ? 'Dirancang, dibuat, dan ditayangkan di Riau, Indonesia.' : site.footerNote;
 const year = new Date().getFullYear();
 const socials = [
   { label: 'linkedin', href: site.socials.linkedin, icon: 'linkedin' },
@@ -23,7 +29,7 @@ const socials = [
                 const external = link.href.startsWith('http');
                 return (
                   <li>
-                    <a href={link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+                    <a href={localize(link.href, lang)} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
                       {link.label}
                     </a>
                   </li>
@@ -36,14 +42,14 @@ const socials = [
 
       <div class="footer-top">
         <div class="footer-top__left">
-          <a class="footer-logo" href="/" aria-label={`${site.name} — home`}>
+          <a class="footer-logo" href={localize('/', lang)} aria-label={`${site.name} — home`}>
             <svg class="footer-logo__mark" width="30" height="30" viewBox="0 0 100 100" fill="none" aria-hidden="true">
               <defs><linearGradient id="kb-foot" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#02aab0" /><stop offset="1" stop-color="#00cdac" /></linearGradient></defs>
               <path d="M50 3C53.5 33 66 46.5 97 50C66 53.5 53.5 66 50 97C46.5 66 33 53.5 3 50C33 46.5 46.5 33 50 3Z" fill="url(#kb-foot)" />
             </svg>
             <span class="footer-logo__text">{site.shortName}</span>
           </a>
-          <p class="footer-tagline">{site.footerTagline}</p>
+          <p class="footer-tagline">{tagline}</p>
         </div>
         <div class="footer-top__right">
           <div class="social-links">
@@ -57,7 +63,7 @@ const socials = [
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copyright">{site.footerNote} {year}.</p>
+        <p class="footer-copyright">{note} {year}.</p>
       </div>
     </div>
   </div>

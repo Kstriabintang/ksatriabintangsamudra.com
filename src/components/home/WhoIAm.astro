@@ -1,15 +1,25 @@
 ---
 import SectionHead from '../ui/SectionHead.astro';
-import { about } from '../../data/about';
+import { about as aboutEn } from '../../data/about';
+import { aboutIdHome } from '../../data/id/home';
+import { langOf, localize } from '../../i18n/routes';
 import { site } from '../../data/site';
 
-const { portrait, collage } = about.photos;
+const lang = langOf(Astro.url.pathname);
+const about = lang === 'id' ? { ...aboutEn, ...aboutIdHome } : aboutEn;
+const { portrait, collage } = aboutEn.photos;
+const cap = lang === 'id'
+  ? { p: aboutIdHome.portraitCaption, c: aboutIdHome.collageCaption, alt: aboutIdHome.collageAlt }
+  : { p: portrait.caption, c: collage.caption, alt: collage.alt };
+const t = lang === 'id'
+  ? { lead: 'Siapa', em: 'saya', facts: 'Sekilas', mail: 'Kirim email', call: 'Chat WhatsApp' }
+  : { lead: 'Who', em: 'I am', facts: 'Quick facts', mail: 'Contact me', call: 'Book a call' };
 const isExternal = (href: string) => href.startsWith('http');
 ---
 
 <section id="about">
   <div class="container">
-    <SectionHead num="01" lead="Who" em="I am" />
+    <SectionHead num="01" lead={t.lead} em={t.em} />
 
     <div class="bento">
       <div class="bcell bcell--intro sr sr--fade-up">
@@ -19,11 +29,11 @@ const isExternal = (href: string) => href.startsWith('http');
 
       <div class="bcell bcell--portrait sr sr--fade-up">
         <img src={portrait.src} alt={portrait.alt} loading="lazy" width={portrait.width} height={portrait.height} style={portrait.position ? `object-position:${portrait.position}` : undefined} />
-        <span class="bcell__caption">{portrait.caption}</span>
+        <span class="bcell__caption">{cap.p}</span>
       </div>
 
       <div class="bcell bcell--facts sr sr--fade-up">
-        <div class="facts__title"><span class="mlabel">Quick facts</span></div>
+        <div class="facts__title"><span class="mlabel">{t.facts}</span></div>
         <div class="facts__grid">
           {about.facts.map((fact) => (
             <div class="fact">
@@ -41,14 +51,14 @@ const isExternal = (href: string) => href.startsWith('http');
       <div class="bcell bcell--closer sr sr--fade-up">
         <p class="bcell__text">{about.closer}</p>
         <div class="bcell__cta">
-          <a class="btn-hero" href={`mailto:${site.email}`}>Contact me</a>
-          <a class="btn-ghost" href={site.bookCall} target="_blank" rel="noopener noreferrer">Book a call</a>
+          <a class="btn-hero" href={`mailto:${site.email}`}>{t.mail}</a>
+          <a class="btn-ghost" href={site.bookCall} target="_blank" rel="noopener noreferrer">{t.call}</a>
         </div>
       </div>
 
       <div class="bcell bcell--collage sr sr--fade-up">
-        <img src={collage.src} alt={collage.alt} loading="lazy" width={collage.width} height={collage.height} style={collage.position ? `object-position:${collage.position}` : undefined} />
-        <span class="bcell__caption">{collage.caption}</span>
+        <img src={collage.src} alt={cap.alt} loading="lazy" width={collage.width} height={collage.height} style={collage.position ? `object-position:${collage.position}` : undefined} />
+        <span class="bcell__caption">{cap.c}</span>
       </div>
     </div>
 
@@ -56,7 +66,7 @@ const isExternal = (href: string) => href.startsWith('http');
       {about.more.map((card) => (
         <a
           class="more__card"
-          href={card.href}
+          href={localize(card.href, lang)}
           target={isExternal(card.href) ? '_blank' : undefined}
           rel={isExternal(card.href) ? 'noopener noreferrer' : undefined}
         >

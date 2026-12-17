@@ -1,5 +1,11 @@
 ---
-import { playground } from '../../data/playground';
+import { playground as playgroundEn } from '../../data/playground';
+import { playgroundId } from '../../data/id/home';
+import { langOf, localize } from '../../i18n/routes';
+
+const lang = langOf(Astro.url.pathname);
+const playground = lang === 'id' ? playgroundId(playgroundEn) : playgroundEn;
+const t = lang === 'id' ? { open: 'Buka', all: 'Lihat semua' } : { open: 'Open', all: 'See all' };
 ---
 
 <section id="playground" class="pg-section pg-section--home">
@@ -14,7 +20,7 @@ import { playground } from '../../data/playground';
       <>
         <div class="pg-band">
           <h3 class="pg-band__name"><span aria-hidden="true">{band.emoji}</span> {band.name}</h3>
-          <a class="pg-band__all" href={band.allHref}>
+          <a class="pg-band__all" href={localize(band.allHref, lang)}>
             {band.allLabel}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
           </a>
@@ -29,21 +35,21 @@ import { playground } from '../../data/playground';
               data-meta={tool.meta}
               data-desc={tool.desc}
               data-href={tool.href}
-              data-cta={tool.ctaLabel ?? 'Open'}
+              data-cta={tool.ctaLabel ?? t.open}
               data-login-email={tool.login?.email ?? ''}
               data-login-pass={tool.login?.password ?? ''}
             >
               <div class="showcard__art">
                 <span class="showcard__fallback" aria-hidden="true">{tool.emoji}</span>
                 <img class="showcard__img" src={tool.poster} alt="" width="800" height="500" loading="lazy" decoding="async" />
-                {tool.badge && <span class={`showcard__badge ${tool.badge === 'Maintenance' ? 'showcard__badge--maintenance' : ''}`}>{tool.badge}</span>}
+                {tool.badge && <span class="showcard__badge">{tool.badge}</span>}
               </div>
               <div class="showcard__body">
                 <h3 class="showcard__title">{tool.title}</h3>
                 <p class="showcard__meta">{tool.meta}</p>
                 <p class="showcard__desc">{tool.desc}</p>
                 <span class="showcard__cta">
-                  {tool.login ? 'View demo' : (tool.ctaLabel ?? 'Open')}
+                  {tool.login ? 'View demo' : (tool.ctaLabel ?? t.open)}
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                 </span>
               </div>
@@ -51,8 +57,8 @@ import { playground } from '../../data/playground';
           ))}
         </div>
         {band.items.length > 3 && (
-          <a class="pg-band__more" href={band.allHref}>
-            See all {band.items.length} {band.name.toLowerCase()}
+          <a class="pg-band__more" href={localize(band.allHref, lang)}>
+            {t.all} {band.items.length} {band.name.toLowerCase()}
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
           </a>
         )}

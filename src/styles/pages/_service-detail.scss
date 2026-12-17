@@ -23,3 +23,38 @@
 .faq__q {font-size:1.7rem; font-weight:700; margin:0 0 .8rem}
 .faq__a {font-size:1.55rem; line-height:1.75; color:var(--text-secondary, inherit); margin:0}
 .faq__a a {color:#02aab0}
+
+// Two-language service pages: left-aligned text, plan cards, price table.
+.services-page__container--wide {max-width:1040px}
+.svc-left p,.svc-left li,.svc-left h2,.svc-left h3 {text-align:left}
+.svc-left .services-page__hero h1,.svc-left .services-page__hero p,.svc-left .services-page__cta p {text-align:center}
+.svc-left [id] {scroll-margin-top:9rem}
+.svc-text {font-size:1.6rem; line-height:1.75; margin:1.2rem 0; color:var(--text-secondary, inherit)}
+.svc-text a {color:#02aab0}
+.svc-sub {font-size:1.9rem; font-weight:700; margin:3rem 0 1.2rem}
+.svc-plan__head {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.4rem 1.6rem; margin-bottom:.8rem}
+.svc-plan__head h3 {margin:0!important}
+.svc-plan__head strong {font-size:2rem; color:#02aab0}
+.svc-related__shot {display:block; width:100%; height:auto; border-radius:6px; margin-bottom:1.2rem}
+.svc-related--wide {grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.svc-related em {display:block; font-style:normal; font-size:1.4rem; font-weight:700; color:#02aab0; margin-top:.3rem}
+.svc-related--wide a {height:100%}
+.svc-chips--links a {color:inherit; text-decoration:none}
+.svc-chips--links li:hover {border-color:#02aab0}
+.price-table {width:100%; border-collapse:collapse; font-size:1.5rem}
+.price-table th,.price-table td {text-align:left; padding:1.2rem 1.2rem 1.2rem 0; border-bottom:1px solid var(--card-border, rgba(0,0,0,.08)); vertical-align:top; line-height:1.55}
+.price-table thead th {font-size:1.3rem; font-weight:600; color:var(--text-secondary, inherit)}
+.price-table tbody th {font-weight:600; width:30%}
+.price-table td {color:var(--text-secondary, inherit)}
+.price-table td:last-child {white-space:nowrap; font-weight:700; color:#02aab0; text-align:right; padding-right:0}
+.price-table thead th:last-child {text-align:right; padding-right:0}
+.price-table a {color:inherit; text-decoration:underline; text-decoration-color:#02aab0; text-underline-offset:3px}
+@media(max-width:37.5em) {
+  .price-table thead {display:none}
+  .price-table tr {display:block; padding:1.2rem 0; border-bottom:1px solid var(--card-border, rgba(0,0,0,.08))}
+  .price-table th,.price-table td {display:block; border:0; padding:0 0 .3rem; width:auto!important}
+  .price-table td:last-child {text-align:left}
+}
+.svc-home {margin-top:2.4rem}
+.svc-home a {text-align:left}
+.svc-home__all {display:inline-block; margin-top:2rem}

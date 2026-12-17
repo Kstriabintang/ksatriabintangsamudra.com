@@ -1,0 +1,101 @@
+---
+// /pricing/ and /id/harga/: every plan in one table, generated from src/data/services.ts.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages/_services.scss';
+import '../../styles/pages/_service-detail.scss';
+import { site } from '../../data/site';
+import { groups, planPrice, servicePath, services } from '../../data/services';
+import { localize, type Lang } from '../../i18n/routes';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = {
+  en: {
+    title: 'Website, App & Bot Prices', description: 'Starting prices for websites, online stores, apps, Telegram and WhatsApp bots, AI automation, CLI tools and maintenance. From IDR 300,000 per month.',
+    h1: 'Prices for websites, apps and bots', lede: 'Starting prices for clients in Indonesia. The final price is in the written quote and does not change after you approve it.',
+    ask: 'Ask for a quote', msg: 'Hi Bintang, I would like a quote for:', th: ['Service', 'Plan', 'Suitable for', 'Price'],
+    rules: 'How payment works',
+    list: ['50% up front, the rest after you have checked the result.', 'For larger projects the payment is split per stage.', 'Domain and hosting renewals, store fees and fees of payment providers are paid by you at cost price.', 'Extra work is discussed first and quoted separately.', 'Clients outside Indonesia get a quote in USD, through my company Luxavero LLC.'],
+    faq: 'Frequently asked',
+    faqs: [
+      { q: 'Why does it say “from”?', a: 'Because the number of pages, users and connections differs per project. The starting price covers exactly what is listed in the plan. If you need more, you see the difference before you decide.' },
+      { q: 'What happens if I want to stop halfway?', a: 'You pay for the part that is finished, and you receive that work, including the files.' },
+      { q: 'Is there a cheaper option?', a: 'Often yes. A ready-made template or a marketplace can be enough for a new business. If that fits you better, I will say so.' },
+      { q: 'Do I need a separate payment gateway for QRIS?', a: 'No. Stores and bots use VaroPay, which sends the money straight to your own QRIS account. A payment gateway such as Pakasir or Midtrans is possible at a different price.' },
+    ],
+  },
+  id: {
+    title: 'Harga Jasa Pembuatan Website, Aplikasi, dan Bot', description: 'Daftar harga jasa pembuatan website, toko online, company profile, aplikasi, bot Telegram dan WhatsApp, AI, dan tools CLI. Mulai Rp300 ribu per bulan.',
+    h1: 'Harga jasa pembuatan website, aplikasi, dan bot', lede: 'Semua harga mulai, dalam satu halaman. Harga pastinya ditulis di penawaran dan tidak berubah setelah Anda setujui.',
+    ask: 'Minta penawaran', msg: 'Halo Bintang, saya mau minta penawaran untuk:', th: ['Jasa', 'Paket', 'Cocok untuk', 'Harga'],
+    rules: 'Cara pembayarannya',
+    list: ['Uang muka 50%, sisanya setelah Anda memeriksa hasilnya.', 'Untuk proyek besar, pembayaran dibagi per tahap.', 'Perpanjangan domain dan hosting, biaya toko aplikasi, dan biaya penyedia pembayaran Anda bayar sesuai harga aslinya.', 'Pekerjaan tambahan dibahas dulu dan dihitung terpisah.', 'Klien dari luar Indonesia mendapat penawaran dalam dolar lewat perusahaan saya, Luxavero LLC.'],
+    faq: 'Pertanyaan yang sering ditanyakan',
+    faqs: [
+      { q: 'Kenapa tertulis “mulai”?', a: 'Karena jumlah halaman, pengguna, dan sambungan tiap proyek berbeda. Harga mulai mencakup persis yang tertulis di paket. Kalau butuh lebih, selisihnya Anda ketahui sebelum memutuskan.' },
+      { q: 'Bagaimana kalau saya berhenti di tengah jalan?', a: 'Anda membayar bagian yang sudah selesai, dan menerima hasilnya beserta berkasnya.' },
+      { q: 'Apakah ada pilihan yang lebih murah?', a: 'Sering ada. Template siap pakai atau marketplace bisa cukup untuk usaha baru. Kalau itu lebih cocok, saya akan bilang begitu.' },
+      { q: 'Apakah harus punya payment gateway untuk QRIS?', a: 'Tidak. Toko dan bot memakai VaroPay, jadi uangnya langsung masuk ke QRIS Anda sendiri. Payment gateway seperti Pakasir atau Midtrans juga bisa, dengan harga berbeda.' },
+    ],
+  },
+}[lang];
+const wa = `${site.socials.whatsapp}?text=${encodeURIComponent(t.msg + ' ')}`;
+const url = new URL(localize('/pricing/', lang), site.url).toString();
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'OfferCatalog', name: t.h1, url, inLanguage: lang, provider: { '@id': `${site.url}/#person` },
+    itemListElement: services.flatMap((s) => s[lang].plans.flatMap((p, i) => (s.prices[i] === null ? [] : [{
+      '@type': 'Offer', name: `${s[lang].label}: ${p.name}`, url: new URL(servicePath(s, lang), site.url).toString(),
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: s.prices[i], priceCurrency: 'IDR' },
+    }]))),
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: t.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+
+<BaseLayout title={t.title} description={t.description} jsonLd={jsonLd}>
+  <section class="services-page svc-left" id="main-content">
+    <div class="services-page__container services-page__container--wide">
+      <header class="services-page__hero">
+        <h1>{t.h1}</h1>
+        <p class="services-page__lede">{t.lede}</p>
+        <div class="services-page__cta-row"><a class="services-page__btn services-page__btn--primary" href={wa} target="_blank" rel="noopener">{t.ask}</a></div>
+      </header>
+
+      {groups.map((g) => (
+        <div class="svc-section">
+          <h2>{g[lang]}</h2>
+          <table class="price-table">
+            <thead><tr>{t.th.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>
+              {services.filter((s) => s.group === g.key).flatMap((s) => s[lang].plans.map((p, i) => (
+                <tr>
+                  <th scope="row"><a href={servicePath(s, lang)}>{s[lang].label}</a></th>
+                  <td>{p.name}</td>
+                  <td>{p.fit}</td>
+                  <td>{planPrice(s, i, lang)}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+
+      <div class="svc-section">
+        <h2>{t.rules}</h2>
+        <ul class="svc-list">{t.list.map((x) => <li>{x}</li>)}</ul>
+      </div>
+
+      <div class="svc-section">
+        <h2>{t.faq}</h2>
+        <div class="faq__list">
+          {t.faqs.map((f) => <div class="faq__item"><h3 class="faq__q">{f.q}</h3><p class="faq__a">{f.a}</p></div>)}
+        </div>
+      </div>
+
+      <div class="services-page__cta services-page__cta--bottom">
+        <a class="services-page__btn services-page__btn--primary" href={wa} target="_blank" rel="noopener">{t.ask}</a>
+        <p class="services-page__cta-note"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

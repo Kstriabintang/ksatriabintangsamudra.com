@@ -1,0 +1,190 @@
+---
+// One service, in either language. Texts and prices come from src/data/services.ts.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OptimizedImage from '../ui/OptimizedImage.astro';
+import '../../styles/pages/_services.scss';
+import '../../styles/pages/_service-detail.scss';
+import { site } from '../../data/site';
+import { planPrice, servicePath, services, type Service } from '../../data/services';
+import { projectsId } from '../../data/id/projects';
+import { metaDescriptions } from '../../data/meta';
+import { getProjects, projectPoster } from '../projects/projects';
+import type { Lang } from '../../i18n/routes';
+
+interface Props {
+  service: Service;
+  lang: Lang;
+}
+const { service: s, lang } = Astro.props;
+const c = s[lang];
+const t = {
+  en: {
+    home: 'Home', homeHref: '/', hub: 'Services', hubHref: '/services/', ask: 'Ask on WhatsApp', prices: 'See prices',
+    message: `Hi Bintang, I have a question about: ${c.label}.`,
+    who: 'Who this is for', problems: 'Problems it solves', get: 'What you get', plans: 'Prices', tech: 'Technologies', work: 'Related work', how: 'How it works', faq: 'Frequently asked', other: 'Other services',
+    note: 'These are starting prices for clients in Indonesia. The final price is written in the quote and does not change after you approve it. Working from another country? Ask for a quote in USD.',
+    all: 'All prices', allHref: '/pricing/',
+    included: 'Every website also includes',
+    includes: ['Hosting for the first year, and a .com domain with packages from IDR 1.5 million', 'A secure address (https) and a layout that works on phones and laptops', 'SEO basics: titles, descriptions, sitemap and registration with Google', 'A short guide on how to use the website', 'Free fixes for 30 days after it goes live'],
+    excluded: 'Not included: renewal of the domain and hosting from the second year, transaction fees of payment providers, product photos and advertising.',
+    steps: [['Tell me about it, free.', 'Send a WhatsApp message about what you need. I tell you honestly whether I am the right person.'], ['Get a written quote.', 'It contains the price, the list of work and the finish date.'], ['Pay 50% up front.', 'Then I start, and you can follow the progress on a preview address.'], ['Check, pay the rest, go live.', 'You check the result first, and pay the rest after that.']],
+    mail: 'Prefer email?',
+  },
+  id: {
+    home: 'Beranda', homeHref: '/id/', hub: 'Jasa', hubHref: '/id/jasa/', ask: 'Tanya lewat WhatsApp', prices: 'Lihat harga',
+    message: `Halo Bintang, saya mau tanya tentang: ${c.label}.`,
+    who: 'Untuk siapa?', problems: 'Masalah yang diselesaikan', get: 'Apa saja yang didapat?', plans: 'Berapa biayanya?', tech: 'Teknologi yang dipakai', work: 'Contoh hasil kerja', how: 'Cara pesannya', faq: 'Pertanyaan yang sering ditanyakan', other: 'Jasa lainnya',
+    note: 'Ini harga mulai. Harga pastinya ditulis di penawaran setelah kebutuhan Anda jelas, dan tidak berubah setelah disetujui.',
+    all: 'Semua harga', allHref: '/id/harga/',
+    included: 'Setiap website juga sudah termasuk',
+    includes: ['Hosting tahun pertama, dan domain .com untuk paket mulai Rp1,5 juta', 'Alamat aman (https) dan tampilan yang rapi di HP maupun laptop', 'Dasar SEO: judul, deskripsi, peta situs, dan pendaftaran ke Google', 'Panduan singkat cara memakai website', 'Perbaikan gratis selama 30 hari setelah tayang'],
+    excluded: 'Belum termasuk: perpanjangan domain dan hosting mulai tahun kedua, biaya transaksi penyedia pembayaran, foto produk, dan iklan.',
+    steps: [['Cerita dulu, gratis.', 'Kirim pesan WhatsApp tentang kebutuhan Anda. Kalau saya bukan orang yang tepat, saya akan bilang terus terang.'], ['Terima penawaran tertulis.', 'Isinya harga, daftar pekerjaan, dan tanggal selesai.'], ['Bayar uang muka 50%.', 'Setelah itu saya mulai, dan Anda bisa melihat perkembangannya di alamat pratinjau.'], ['Cek, lunasi, dan tayang.', 'Anda memeriksa hasilnya dulu, baru melunasi sisanya.']],
+    mail: 'Lebih suka email?',
+  },
+}[lang];
+
+const wa = `${site.socials.whatsapp}?text=${encodeURIComponent(t.message)}`;
+const url = new URL(servicePath(s, lang), site.url).toString();
+const projects = await getProjects();
+const related = s.related.flatMap((id) => {
+  const p = projects.find((x) => x.id === id);
+  return p ? [{ id, title: p.data.title, poster: projectPoster(p), text: lang === 'id' ? projectsId[id].summary : (metaDescriptions[`/projects/${id}/`] ?? p.data.summary) }] : [];
+});
+const others = services.filter((x) => x !== s);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: c.h1,
+    serviceType: c.label,
+    description: c.description,
+    url,
+    inLanguage: lang,
+    provider: { '@id': `${site.url}/#person` },
+    areaServed: [{ '@type': 'AdministrativeArea', name: 'Riau' }, { '@type': 'Country', name: 'Indonesia' }, { '@type': 'Place', name: 'Worldwide' }],
+    availableChannel: { '@type': 'ServiceChannel', serviceUrl: url, availableLanguage: ['en', 'id'] },
+    offers: c.plans.flatMap((p, i) => (s.prices[i] === null ? [] : [{ '@type': 'Offer', name: p.name, url, priceSpecification: { '@type': 'PriceSpecification', minPrice: s.prices[i], priceCurrency: 'IDR' } }])),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: new URL(t.homeHref, site.url).toString() },
+      { '@type': 'ListItem', position: 2, name: t.hub, item: new URL(t.hubHref, site.url).toString() },
+      { '@type': 'ListItem', position: 3, name: c.label, item: url },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+
+<BaseLayout title={c.title} description={c.description} jsonLd={jsonLd}>
+  <section class="services-page svc-left" id="main-content">
+    <div class="services-page__container">
+      <p class="svc-breadcrumb"><a href={t.homeHref}>{t.home}</a> › <a href={t.hubHref}>{t.hub}</a> › {c.label}</p>
+
+      <header class="services-page__hero">
+        <h1>{c.h1}</h1>
+        <p class="services-page__lede">{c.lede}</p>
+        <div class="services-page__cta-row">
+          <a class="services-page__btn services-page__btn--primary" href={wa} target="_blank" rel="noopener">{t.ask}</a>
+          <a class="services-page__btn services-page__btn--secondary" href="#prices">{t.prices}</a>
+        </div>
+      </header>
+
+      <div class="svc-section">
+        <h2>{t.who}</h2>
+        <ul class="svc-list">{c.who.map((x) => <li>{x}</li>)}</ul>
+      </div>
+
+      {c.problems && (
+        <div class="svc-section">
+          <h2>{t.problems}</h2>
+          <ul class="svc-list">{c.problems.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      )}
+
+      <div class="svc-section">
+        <h2>{t.get}</h2>
+        <ul class="svc-list">{c.get.map((x) => <li>{x}</li>)}</ul>
+      </div>
+
+      {c.extra?.map((e) => (
+        <div class="svc-section">
+          <h2>{e.h}</h2>
+          {e.p?.map((x) => <p class="svc-text">{x}</p>)}
+          {e.list && <ul class="svc-list">{e.list.map((x) => <li>{x}</li>)}</ul>}
+        </div>
+      ))}
+
+      <div class="svc-section" id="prices">
+        <h2>{t.plans}</h2>
+        {c.plans.map((p, i) => (
+          <article class="services-page__offer">
+            <div class="svc-plan__head"><h3>{p.name}</h3><strong>{planPrice(s, i, lang)}</strong></div>
+            <p>{p.fit}</p>
+            <ul class="svc-list">{p.items.map((x) => <li>{x}</li>)}</ul>
+          </article>
+        ))}
+        {s.website && (
+          <>
+            <h3 class="svc-sub">{t.included}</h3>
+            <ul class="svc-list">{t.includes.map((x) => <li>{x}</li>)}</ul>
+            <p class="svc-text">{t.excluded}</p>
+          </>
+        )}
+        <p class="svc-text">{t.note} <a href={t.allHref}>{t.all}</a></p>
+      </div>
+
+      <div class="svc-section">
+        <h2>{t.work}</h2>
+        <ul class="svc-related">
+          {related.map((r) => (
+            <li>
+              <a href={`/projects/${r.id}/`}>
+                {r.poster && <OptimizedImage src={r.poster} alt="" width={480} height={300} class="svc-related__shot" sizes="(max-width: 768px) 100vw, 240px" />}
+                {r.title}
+                <span>{r.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="svc-section">
+        <h2>{t.tech}</h2>
+        <ul class="svc-chips">{s.tech.map((x) => <li>{x}</li>)}</ul>
+      </div>
+
+      <div class="services-page__how svc-section">
+        <h2>{t.how}</h2>
+        <ol>{t.steps.map(([a, b]) => <li><strong>{a}</strong> {b}</li>)}</ol>
+      </div>
+
+      <div class="svc-section">
+        <h2>{t.faq}</h2>
+        <div class="faq__list">
+          {c.faq.map((f) => (
+            <div class="faq__item">
+              <h3 class="faq__q">{f.q}</h3>
+              <p class="faq__a">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="svc-section">
+        <h2>{t.other}</h2>
+        <ul class="svc-chips svc-chips--links">{others.map((x) => <li><a href={servicePath(x, lang)}>{x[lang].label}</a></li>)}</ul>
+      </div>
+
+      <div class="services-page__cta services-page__cta--bottom">
+        <a class="services-page__btn services-page__btn--primary" href={wa} target="_blank" rel="noopener">{t.ask}</a>
+        <p class="services-page__cta-note">{t.mail} <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

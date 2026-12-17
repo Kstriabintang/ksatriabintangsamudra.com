@@ -1,0 +1,118 @@
+---
+// Indonesian version of /about/. Same facts; keep both in step.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import '../../styles/pages/_about-page.scss';
+import '../../styles/pages/_service-detail.scss';
+import { site } from '../../data/site';
+
+const facts = [
+  { emoji: '🚀', value: '15+', label: 'Produk aktif' },
+  { emoji: '📦', value: '30+', label: 'Repo publik' },
+  { emoji: '🌐', value: '0°', label: 'Garis lintang rumah' },
+  { emoji: '💳', value: 'QRIS', label: 'Pembayaran bawaan' },
+  { emoji: '🗣️', value: '7', label: 'Bahasa dalam satu aplikasi' },
+  { emoji: '💡', value: 'Agen AI', label: 'Sedang ditekuni' },
+];
+const skills = ['Website & toko online', 'Aplikasi web', 'Aplikasi Android & iOS', 'SaaS', 'Integrasi AI', 'Otomasi', 'Bot Telegram & WhatsApp', 'Pembayaran QRIS', 'Cloudflare Workers', 'Flutter', 'Laravel', 'FastAPI', 'React', 'Vue', 'TypeScript', 'Python', 'Penetration testing', 'OSINT'];
+const shipped = [
+  { label: 'CoalTrack: absensi dan penggajian anti-curang untuk tambang', year: '2026', detail: 'Pendiri dan satu-satunya pengembang. Aplikasi Flutter, server Laravel 12, dan PostgreSQL 16, dengan lebih dari 400 pengujian otomatis. Waktu diambil dari server, lokasi palsu ditolak, dan penggajian mengikuti aturan Indonesia. Tersedia di App Store dan dalam uji tertutup di Google Play.', links: [{ label: 'coaltrack.id →', href: 'https://coaltrack.id' }, { label: 'Coba demonya →', href: 'https://demo.coaltrack.id' }] },
+  { label: 'Rimba Raya: sistem operasional untuk penyedia internet', year: '2026', detail: 'Lima sistem internal yang saya buat dan jalankan sebagai Systems Developer (Maret sampai November 2026): portal operasional, inventaris dengan barcode, slip gaji, dan pendataan karyawan, tersambung ke MikroTik, tagihan QRIS, dan notifikasi WhatsApp. Portal perusahaannya sekarang sudah tidak aktif.', links: [] },
+  { label: 'Vensix: gerbang AI dengan saldo Rupiah', year: '2026', detail: 'Satu kunci untuk Claude, GPT, Gemini, DeepSeek, dan Kimi. Biayanya dihitung per permintaan, dan saldonya diisi lewat QRIS.', links: [{ label: 'vensix.biz.id →', href: 'https://vensix.biz.id' }] },
+  { label: 'VaroPay: pembayaran QRIS yang lunas sendiri', year: '2026', detail: 'Uang langsung masuk ke QRIS toko, dan website atau bot langsung tahu begitu tagihan dibayar. Dipakai di toko Telegram saya sendiri.', links: [{ label: 'Panduan VaroPay →', href: 'https://qris.ksatriabintangsamudra.com/docs' }] },
+  { label: 'Makmur Motor: showroom online dan pengelola stok', year: '2026', detail: 'Dealer mobil bekas di Denpasar mengatur stok, foto, dan tampilan di Google lewat panel admin sendiri.', links: [{ label: 'makmurmotor.biz.id →', href: 'https://makmurmotor.biz.id' }] },
+  { label: 'Lavelle: studio undangan pernikahan digital', year: '2026', detail: 'Tim melihat pratinjau, lalu menerbitkan tiap undangan ke alamatnya sendiri dengan satu klik.', links: [{ label: 'lavelle.my.id →', href: 'https://lavelle.my.id' }] },
+];
+const principles = [
+  { t: 'Rencana dulu', d: 'Setiap proyek dimulai dari cakupan, batasan, dan ukuran selesai yang tertulis. Jadi Anda tahu apa yang didapat sebelum membayar.' },
+  { t: 'Dibantu AI', d: 'Claude Code dan Cursor banyak mengerjakan bagian mengetik, jadi pengerjaannya lebih cepat.' },
+  { t: 'Diperiksa manusia', d: 'Hasilnya saya baca dan uji sendiri. Keputusan soal rancangan dan keamanan tetap tanggung jawab saya.' },
+  { t: 'Aman sejak awal', d: 'Pengalaman menguji keamanan membuat saya tidak menganggap apa pun otomatis aman: pembayaran diperiksa di server, dan hak akses dibuat sesempit mungkin.' },
+];
+const faqs = [
+  { q: 'Siapa Ksatria Bintang Samudra?', a: 'Pembuat website dan aplikasi dari Riau, Indonesia, dan pendiri Luxavero LLC (Wyoming, Amerika Serikat). Membuat CoalTrack, Vensix, dan VaroPay, serta mengerjakan proyek klien.' },
+  { q: 'Apa saja yang bisa dikerjakan?', a: 'Website, toko online, company profile, aplikasi web dan internal, aplikasi Android dan iOS, bot Telegram, WhatsApp, dan Discord, integrasi AI, serta tools CLI.' },
+  { q: 'Apakah melayani luar Riau?', a: 'Ya, seluruh Indonesia dan luar negeri. Semuanya bisa dibahas lewat WhatsApp atau panggilan video.' },
+];
+const socials = [
+  { label: 'LinkedIn', href: site.socials.linkedin, icon: 'linkedin' },
+  { label: 'GitHub', href: site.socials.github, icon: 'github' },
+  { label: 'Instagram', href: site.socials.instagram, icon: 'instagram' },
+  { label: 'Email', href: `mailto:${site.email}`, icon: 'mail' },
+];
+const url = `${site.url}/id/tentang/`;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${url}#profilepage`, url, name: `Tentang ${site.name}`, inLanguage: 'id', mainEntity: { '@id': `${site.url}/#person` } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'id', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const wa = `${site.socials.whatsapp}?text=${encodeURIComponent('Halo Bintang, saya mau tanya soal proyek.')}`;
+---
+
+<BaseLayout title="Tentang Saya" description="Ksatria Bintang Samudra, pembuat website dan aplikasi dari Riau. Latar belakang, hasil kerja yang bisa dibuka, dan cara saya bekerja." type="profile" jsonLd={jsonLd}>
+  <section class="about-page" id="main-content">
+    <div class="about-page__container">
+      <div class="about-page__hero">
+        <img class="about-page__photo" src="/images/profile.jpg" alt={site.name} width="160" height="160" />
+        <div class="about-page__hero-info">
+          <h1 class="about-page__name">{site.name}</h1>
+          <p class="about-page__title">Pembuat website dan aplikasi · Otomasi dan AI</p>
+          <p class="about-page__location">{site.location}</p>
+          <div class="about-page__socials">
+            {socials.map((s) => <a class="about-page__social-link" href={s.href} aria-label={s.label} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener"><Icon name={s.icon} size={18} /></a>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="about-page__bio">
+        <h2>Tentang saya</h2>
+        <p>Saya Bintang, pembuat website dan aplikasi dari Riau. Saya membuat CoalTrack, aplikasi absensi dan penggajian untuk tambang batu bara. Sampai November 2026 saya juga mengerjakan sistem internal sebuah penyedia internet. Produk dan pekerjaan klien saya berjalan di bawah Luxavero LLC, perusahaan saya yang terdaftar di Wyoming, Amerika Serikat.</p>
+        <p>Jalannya agak tidak biasa. Saya mulai dari menganalisis data media sosial untuk klien di Upwork, lalu menguji keamanan website, kemudian satu setengah tahun mengelola Google Workspace untuk perusahaan tambang. Dari semua itu ada kebiasaan yang saya bawa: hormati data, jangan anggap apa pun otomatis aman, dan otomatiskan yang tidak perlu dikerjakan manusia.</p>
+        <p>Sekarang saya juga sedang menyelesaikan kuliah manajemen di STIE Anindya Guna (perkiraan lulus 2027). Kalau Anda butuh sesuatu yang benar-benar jadi dan dipakai, mari dibicarakan.</p>
+      </div>
+
+      <div class="about-page__facts">
+        <h2>Sekilas</h2>
+        <div class="about-page__facts-grid">
+          {facts.map((f) => <div class="about-page__fact"><span class="about-page__fact-emoji">{f.emoji}</span><span class="about-page__fact-value">{f.value}</span><span class="about-page__fact-label">{f.label}</span></div>)}
+        </div>
+      </div>
+
+      <div class="about-page__expertise">
+        <h2>Keahlian</h2>
+        <div class="about-page__skills">{skills.map((s) => <span class="about-page__skill">{s}</span>)}</div>
+      </div>
+
+      <div class="about-page__shipped">
+        <h2>Yang sudah saya buat</h2>
+        <p class="about-page__shipped-lede">Dikerjakan dari awal sampai tayang. Yang masih aktif punya tautan yang bisa dibuka.</p>
+        <ul class="about-page__shipped-list">
+          {shipped.map((s) => (
+            <li class="about-page__shipped-item">
+              <div class="about-page__shipped-row"><strong class="about-page__shipped-label">{s.label}</strong><span class="about-page__shipped-year">{s.year}</span></div>
+              <p class="about-page__shipped-detail">{s.detail}</p>
+              {s.links.length > 0 && <div class="about-page__shipped-links">{s.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</div>}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="about-page__editorial">
+        <h2>Cara saya bekerja</h2>
+        <p class="about-page__editorial-lede">Aturan yang saya pakai untuk produk sendiri maupun proyek klien.</p>
+        <dl class="about-page__editorial-list">{principles.map((p) => <><dt>{p.t}</dt><dd>{p.d}</dd></>)}</dl>
+      </div>
+
+      <div class="about-page__faq svc-section">
+        <h2>Pertanyaan yang sering ditanyakan</h2>
+        <div class="faq__list">{faqs.map((f) => <div class="faq__item"><p class="faq__q">{f.q}</p><p class="faq__a">{f.a}</p></div>)}</div>
+      </div>
+
+      <div class="about-page__cta">
+        <a class="about-page__cta-btn about-page__cta-btn--primary" href={wa} target="_blank" rel="noopener">Chat WhatsApp</a>
+        <a class="about-page__cta-btn about-page__cta-btn--secondary" href={`mailto:${site.email}`}>Kirim email</a>
+        <a class="about-page__cta-btn about-page__cta-btn--secondary" href="/id/jasa/">Jasa</a>
+        <a class="about-page__cta-btn about-page__cta-btn--secondary" href="/id/harga/">Harga</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -4,11 +4,22 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Field = 'name' | 'email' | 'message';
 
+const isId = document.documentElement.lang === 'id';
+const T = isId
+  ? {
+      name: 'Tulis nama Anda dulu.', email: 'Alamat email ini sepertinya salah.', message: 'Ceritakan sedikit lagi, minimal 10 huruf.', sending: 'Mengirim…',
+      failed: 'Pesan belum terkirim. Coba lagi, atau kirim lewat email.', network: 'Koneksi bermasalah. Periksa internet Anda, atau kirim lewat email.',
+    }
+  : {
+      name: 'Please tell me your name.', email: 'That email doesn’t look right.', message: 'A little more detail helps — at least 10 characters.', sending: 'Sending…',
+      failed: 'Something went wrong. Please try again or email me directly.', network: 'Network error — please check your connection or email me directly.',
+    };
+
 function validate(data: Record<Field, string>): Partial<Record<Field, string>> {
   const errors: Partial<Record<Field, string>> = {};
-  if (data.name.trim().length < 2) errors.name = 'Please tell me your name.';
-  if (!EMAIL_RE.test(data.email.trim())) errors.email = 'That email doesn’t look right.';
-  if (data.message.trim().length < 10) errors.message = 'A little more detail helps — at least 10 characters.';
+  if (data.name.trim().length < 2) errors.name = T.name;
+  if (!EMAIL_RE.test(data.email.trim())) errors.email = T.email;
+  if (data.message.trim().length < 10) errors.message = T.message;
   return errors;
 }
 
@@ -61,8 +72,9 @@ export function initContactForm() {
       return;
     }
 
+    const sendText = submitLabel.textContent;
     submit.disabled = true;
-    submitLabel.textContent = 'Sending…';
+    submitLabel.textContent = T.sending;
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -70,18 +82,18 @@ export function initContactForm() {
         body: JSON.stringify(data),
       });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !body.ok) throw new Error(body.error || 'Something went wrong. Please try again or email me directly.');
+      if (!res.ok || !body.ok) throw new Error((!isId && body.error) || T.failed);
       form.hidden = true;
       success.hidden = false;
     } catch (err) {
       formError.textContent =
         err instanceof TypeError
-          ? 'Network error — please check your connection or email me directly.'
+          ? T.network
           : (err as Error).message;
       formError.hidden = false;
     } finally {
       submit.disabled = false;
-      submitLabel.textContent = 'Send message';
+      submitLabel.textContent = sendText;
     }
   });
 }

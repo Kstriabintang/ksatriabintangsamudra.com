@@ -1,6 +1,25 @@
 ---
 import SectionHead from '../ui/SectionHead.astro';
 import { site } from '../../data/site';
+import { langOf } from '../../i18n/routes';
+
+const lang = langOf(Astro.url.pathname);
+const t = {
+  en: {
+    lead: "Let's", em: 'connect', h: ["Let's build something", 'that ships', 'together.'],
+    cta: "Whether you need an AI feature wired into a real product, an automation that removes a manual job, or a second pair of eyes on an architecture — I'm in.",
+    meta: 'Open to remote work worldwide', fun: 'Fun fact: I live on the equator — the sun sets at about 6 PM every day of the year.',
+    call: 'Book a call', mail: 'Email me', name: 'Name', namePh: 'Your name', emailPh: 'Your email', msg: 'Message', msgPh: "What's on your mind?", company: 'Company', send: 'Send message',
+    ok: "Message sent — I'll get back to you within a day or two.",
+  },
+  id: {
+    lead: 'Mari', em: 'bicara', h: ['Punya ide yang ingin', 'benar-benar jadi?', 'Ceritakan saja.'],
+    cta: 'Boleh website, aplikasi, bot, atau pekerjaan manual yang ingin diotomatiskan. Obrolan pertama gratis, dan saya jujur kalau ada cara yang lebih murah.',
+    meta: 'Melayani seluruh Indonesia', fun: 'Saya tinggal di garis khatulistiwa. Matahari terbenam sekitar jam 6 sore, sepanjang tahun.',
+    call: 'Chat WhatsApp', mail: 'Kirim email', name: 'Nama', namePh: 'Nama Anda', emailPh: 'Email Anda', msg: 'Pesan', msgPh: 'Apa yang bisa saya bantu?', company: 'Perusahaan', send: 'Kirim pesan',
+    ok: 'Pesan terkirim. Saya balas dalam satu atau dua hari.',
+  },
+}[lang];
 
 const socials = [
   { label: 'GitHub', href: site.socials.github },
@@ -12,22 +31,22 @@ const socials = [
 
 <section class="contact-v2" id="contact">
   <div class="container">
-    <SectionHead num="06" lead="Let's" em="connect" />
+    <SectionHead num="06" lead={t.lead} em={t.em} />
 
     <div class="contact-v2__split">
       <div class="sr sr--slide-right" style="transition-delay:200ms">
         <div class="contact-v2__left">
-          <h3 class="contact-v2__heading">Let's build something <em>that ships</em> together.</h3>
+          <h3 class="contact-v2__heading">{t.h[0]} <em>{t.h[1]}</em> {t.h[2]}</h3>
           <p class="contact-v2__cta-text">
-            Whether you need an AI feature wired into a real product, an automation that removes a manual job, or a second pair of eyes on an architecture — I'm in.
+            {t.cta}
           </p>
-          <p class="contact-v2__meta">{site.location} · Open to remote work worldwide</p>
-          <p class="contact-v2__funfact">Fun fact: I live on the equator — the sun sets at about 6 PM every day of the year.</p>
+          <p class="contact-v2__meta">{site.location} · {t.meta}</p>
+          <p class="contact-v2__funfact">{t.fun}</p>
           <div class="contact-v2__ctas">
             <a class="contact-v2__btn contact-v2__btn--primary" href={site.bookCall} target="_blank" rel="noopener noreferrer">
-              Book a call <span class="arrow" aria-hidden="true">→</span>
+              {t.call} <span class="arrow" aria-hidden="true">→</span>
             </a>
-            <a class="contact-v2__btn contact-v2__btn--ghost" href={`mailto:${site.email}`}>Email me</a>
+            <a class="contact-v2__btn contact-v2__btn--ghost" href={`mailto:${site.email}`}>{t.mail}</a>
           </div>
           <div class="contact-v2__socials">
             {socials.map((s) => (
@@ -40,26 +59,26 @@ const socials = [
       <div class="sr sr--blur" style="transition-delay:300ms">
         <div class="contact-v2__right">
           <form class="contact-v2__form" data-contact-form novalidate>
-            <label class="contact-v2__label" for="contact-name">Name</label>
-            <input class="contact-v2__input" id="contact-name" name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="120" />
+            <label class="contact-v2__label" for="contact-name">{t.name}</label>
+            <input class="contact-v2__input" id="contact-name" name="name" type="text" placeholder={t.namePh} autocomplete="name" required maxlength="120" />
             <p class="contact-v2__field-error" data-error-for="name" hidden></p>
 
             <label class="contact-v2__label" for="contact-email">Email</label>
-            <input class="contact-v2__input" id="contact-email" name="email" type="email" placeholder="Your email" autocomplete="email" required maxlength="200" />
+            <input class="contact-v2__input" id="contact-email" name="email" type="email" placeholder={t.emailPh} autocomplete="email" required maxlength="200" />
             <p class="contact-v2__field-error" data-error-for="email" hidden></p>
 
-            <label class="contact-v2__label" for="contact-message">Message</label>
-            <textarea class="contact-v2__textarea" id="contact-message" name="message" placeholder="What's on your mind?" rows="4" required maxlength="5000"></textarea>
+            <label class="contact-v2__label" for="contact-message">{t.msg}</label>
+            <textarea class="contact-v2__textarea" id="contact-message" name="message" placeholder={t.msgPh} rows="4" required maxlength="5000"></textarea>
             <p class="contact-v2__field-error" data-error-for="message" hidden></p>
 
             <div class="contact-v2__hp" aria-hidden="true">
-              <label for="contact-company">Company</label>
+              <label for="contact-company">{t.company}</label>
               <input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off" />
             </div>
 
             <p class="contact-v2__error" data-form-error role="alert" hidden></p>
             <button class="contact-v2__submit" type="submit" data-submit>
-              <span data-submit-label>Send message</span> <span class="arrow" aria-hidden="true">→</span>
+              <span data-submit-label>{t.send}</span> <span class="arrow" aria-hidden="true">→</span>
             </button>
           </form>
 
@@ -67,7 +86,7 @@ const socials = [
             <svg class="contact-v2__checkmark" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>
             </svg>
-            <p class="contact-v2__success-text">Message sent — I'll get back to you within a day or two.</p>
+            <p class="contact-v2__success-text">{t.ok}</p>
           </div>
         </div>
       </div>

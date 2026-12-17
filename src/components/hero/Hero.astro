@@ -1,5 +1,14 @@
 ---
-import { site } from '../../data/site';
+import { site as siteEn } from '../../data/site';
+import { heroId } from '../../data/id/home';
+import { langOf, localize } from '../../i18n/routes';
+
+const lang = langOf(Astro.url.pathname);
+const site = lang === 'id' ? { ...siteEn, ...heroId } : siteEn;
+const t = lang === 'id'
+  ? { work: 'Lihat hasil kerja', scroll: 'Gulir ke bawah' }
+  : { work: 'See selected work', scroll: 'Scroll to the playground' };
+const wa = `${siteEn.socials.whatsapp}?text=${encodeURIComponent('Halo Bintang, saya mau tanya soal pembuatan website.')}`;
 
 // Split the headline into animated words at build time (no layout shift, works without JS).
 let wordIndex = 0;
@@ -37,6 +46,16 @@ const chips = ['LLM gateways', 'QRIS payments', 'webhooks', 'edge computing'];
           <span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">{site.roles.join(' · ')}</span>
         </p>
 
+        {lang === 'id' ? (
+          <>
+            <p class="hero-subtitle-text">Toko online, company profile, aplikasi, bot Telegram dan WhatsApp, sampai otomasi AI. Harganya jelas sejak awal.</p>
+            <div class="bcell__cta hero-cta-id">
+              <a class="btn-hero" href={localize('/pricing/', lang)}>Lihat harga</a>
+              <a class="btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">Tanya lewat WhatsApp</a>
+            </div>
+          </>
+        ) : (
+        <>
         <p class="hero-subtitle-text">Ask about any tech topic — I'll explain it simply, with a diagram.</p>
 
         <div class="hero-explainer" id="hero-explainer">
@@ -67,6 +86,8 @@ const chips = ['LLM gateways', 'QRIS payments', 'webhooks', 'edge computing'];
           </p>
           <p class="hero-subscribe__error" id="hero-explainer-error" role="alert" hidden></p>
         </div>
+        </>
+        )}
 
         <p class="hero-proof">
           {site.proof.map((item, i) => (
@@ -78,7 +99,7 @@ const chips = ['LLM gateways', 'QRIS payments', 'webhooks', 'edge computing'];
         </p>
 
         <p class="hero-secondary">
-          <a href="#projects" class="hero-secondary__link">See selected work <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#projects" class="hero-secondary__link">{t.work} <span class="arrow" aria-hidden="true">→</span></a>
         </p>
       </div>
 
@@ -97,11 +118,12 @@ const chips = ['LLM gateways', 'QRIS payments', 'webhooks', 'edge computing'];
     </div>
   </div>
 
-  <a href="#playground" class="hero-scroll-indicator" id="hero-scroll-indicator" aria-label="Scroll to the playground">
+  <a href="#playground" class="hero-scroll-indicator" id="hero-scroll-indicator" aria-label={t.scroll}>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </a>
 </section>
 
+{lang === 'en' && (
 <dialog class="hero-explain" id="hero-explain-dialog" aria-labelledby="hero-explain-title">
   <div class="hero-explain__card">
     <header class="hero-explain__head">
@@ -121,6 +143,7 @@ const chips = ['LLM gateways', 'QRIS payments', 'webhooks', 'edge computing'];
     </footer>
   </div>
 </dialog>
+)}
 
 <script>
   import { initHeroBackground } from '../../scripts/hero-bg';

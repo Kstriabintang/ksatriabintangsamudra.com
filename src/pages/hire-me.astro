@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/pages/_services.scss';
 import '../styles/pages/_service-detail.scss';
 import { site } from '../data/site';
-import { services } from '../data/services';
+import { servicePath, services } from '../data/services';
 
 const takeOn = [
   'Custom web applications — dashboards, portals, admin panels and internal tools.',
@@ -30,14 +30,14 @@ const references = [
   { id: 'coaltrack', label: 'CoalTrack — anti-fraud attendance & payroll (Flutter + Laravel)' },
   { id: 'vensix', label: 'Vensix — OpenAI-compatible AI gateway with metered billing' },
   { id: 'statsbuzz', label: 'STATSBUZZ — sourced stats & rankings (Next.js + Supabase)' },
-  { id: 'luxafoir', label: 'LUXAFOIR — e-commerce store with real QRIS payments' },
+  { id: 'luxafoir', label: 'LUXAFOIR — e-commerce storefront demo with a full Midtrans checkout' },
 ];
 
 // Machine-answerable FAQ — answers only from facts already on this site.
 const faqs = [
   {
     q: 'What does Ksatria Bintang Samudra build?',
-    a: 'Custom web applications, SaaS products, AI integrations, automation systems, dashboards, APIs and e-commerce/payment flows. Every project on this site links to something live you can open.',
+    a: 'Custom web applications, SaaS products, AI integrations, automation systems, dashboards, APIs and e-commerce/payment flows. Most projects on this site link to something live you can open.',
   },
   {
     q: 'Is Ksatria available for remote work?',
@@ -129,7 +129,7 @@ const breadcrumbLd = {
         <h2>Services</h2>
         <ul class="svc-related">
           {services.map((s) => (
-            <li><a href={`/services/${s.slug}/`}>{s.label}<span>{s.lede}</span></a></li>
+            <li><a href={servicePath(s, 'en')}>{s.en.label}<span>{s.en.lede}</span></a></li>
           ))}
         </ul>
       </div>

@@ -1,0 +1,25 @@
+---
+// Indonesian home page. Same sections as the English one, except the notebook: the articles are in English.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/hero/Hero.astro';
+import ServiceCards from '../../components/home/ServiceCards.astro';
+import Playground from '../../components/home/Playground.astro';
+import SelectedWork from '../../components/home/SelectedWork.astro';
+import WhoIAm from '../../components/home/WhoIAm.astro';
+import Currently from '../../components/home/Currently.astro';
+import Toolkit from '../../components/home/Toolkit.astro';
+import Wandered from '../../components/home/Wandered.astro';
+import Connect from '../../components/home/Connect.astro';
+---
+
+<BaseLayout description="Jasa pembuatan website, toko online, aplikasi, bot Telegram dan WhatsApp, serta otomasi AI. Harga jelas, dari Riau untuk seluruh Indonesia.">
+  <Hero />
+  <ServiceCards />
+  <SelectedWork />
+  <Playground />
+  <WhoIAm />
+  <Currently />
+  <Toolkit />
+  <Wandered />
+  <Connect />
+</BaseLayout>

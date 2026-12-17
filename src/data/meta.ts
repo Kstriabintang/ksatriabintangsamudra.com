@@ -13,10 +13,6 @@ export const metaDescriptions: Record<string, string> = {
   '/games/dev-persona/': 'Answer 10 quick questions and discover your engineer archetype: Architect, Shipper, Guardian, Scientist, Craftsman or Firefighter.',
   '/games/it-quiz/': 'A fast tech exam with Junior, Mid and Senior levels. Questions are shuffled and never repeat, and the timer tightens as you level up.',
 
-  '/services/ai-automation/': 'AI features for existing products and automation of the manual work in between: LLM chat, extraction, agents, chatbots and webhook pipelines.',
-  '/services/ecommerce-development/': 'Online stores and payment flows verified server-side: catalogues, carts, checkout, and QRIS, Midtrans, Pakasir or Stripe integration.',
-  '/services/saas-development/': 'SaaS products designed and built end to end: multi-tenant auth, billing, admin dashboards and metered usage, from idea to paying users.',
-  '/services/web-development/': 'Custom web applications for businesses that have outgrown templates: dashboards, customer portals, internal tools and API integrations.',
 
   '/blog/access-control-in-the-database/': 'Hiding a button is not security. How I enforce who can see what with Postgres row-level security and an audit trail the app cannot rewrite.',
   '/blog/ai-orchestrated-cyberattack/': 'In 2025 Anthropic reported a state-sponsored group using Claude Code for most of a hacking campaign. What AI hackers can and cannot do.',
@@ -65,4 +61,15 @@ export const metaDescriptions: Record<string, string> = {
   '/projects/venwave/': 'A full music-streaming app with a multi-source catalogue, gapless player, live visualiser and a dashboard that learns your taste.',
   '/projects/wedding-saving/': 'A savings dashboard where every deposit is a real QRIS payment, verified server-side, announced by a Telegram bot and counted once.',
   '/projects/wifisiapa/': 'A self-hosted dashboard for your own network: see every device on your WiFi, throttle or cut it, and get an alert when someone new joins.',
+};
+
+// Shorter search titles (max 60 characters) for pages whose heading is longer. The heading on the page stays as it is.
+export const metaTitles: Record<string, string> = {
+  '/': 'Ksatria Bintang Samudra — Product Engineer, Mining & SaaS',
+  '/id/': 'Jasa Pembuatan Website, Aplikasi, dan Bot | Ksatria Bintang',
+  '/blog/lockbit-operation-cronos/': 'How police hacked LockBit, the biggest ransomware gang',
+  '/blog/one-key-five-llms/': 'One key, five LLMs: an OpenAI-compatible AI gateway',
+  '/blog/payments-native-qris/': 'Payment-native from day one: building with QRIS',
+  '/blog/stuxnet-physical-damage/': 'Stuxnet: the worm that crossed into physical damage',
+  '/blog/trojans-and-botnet-takedowns/': 'Trojans, and how the FBI uninstalled a botnet',
 };
