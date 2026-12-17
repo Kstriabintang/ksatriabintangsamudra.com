@@ -1,8 +1,9 @@
 ---
-// Indonesian home page. Same sections as the English one, except the notebook: the articles are in English.
+// Indonesian home page: services first, then work, articles and the same sections as the English one.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/hero/Hero.astro';
 import ServiceCards from '../../components/home/ServiceCards.astro';
+import Notebook from '../../components/home/Notebook.astro';
 import Playground from '../../components/home/Playground.astro';
 import SelectedWork from '../../components/home/SelectedWork.astro';
 import WhoIAm from '../../components/home/WhoIAm.astro';
@@ -16,6 +17,7 @@ import Connect from '../../components/home/Connect.astro';
   <Hero />
   <ServiceCards />
   <SelectedWork />
+  <Notebook />
   <Playground />
   <WhoIAm />
   <Currently />

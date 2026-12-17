@@ -2,19 +2,25 @@
 // Home section — "From the notebook": three most recent posts.
 import SectionHead from '../ui/SectionHead.astro';
 import Icon from '../ui/Icon.astro';
-import { getPosts, postSlug, formatDate } from '../blog/posts';
+import { getArtikel, getPosts, postSlug, formatDate } from '../blog/posts';
+import { langOf } from '../../i18n/routes';
 
-const posts = (await getPosts()).slice(0, 3);
+const lang = langOf(Astro.url.pathname);
+const posts = (lang === 'id' ? await getArtikel() : await getPosts()).slice(0, 3);
+const base = lang === 'id' ? '/id/artikel/' : '/blog/';
+const t = lang === 'id'
+  ? { lead: 'Baca dulu sebelum', em: 'memutuskan', min: 'menit', read: 'Baca', all: 'Semua artikel' }
+  : { lead: 'From the', em: 'notebook', min: 'min', read: 'Read', all: 'Browse all posts' };
 ---
 
 {posts.length > 0 && (
   <section id="notebook" class="notebook-section">
     <div class="container">
-      <SectionHead num="05" lead="From the" em="notebook" />
+      <SectionHead num="05" lead={t.lead} em={t.em} />
 
       <div class="sr sr--scale notebook-grid">
         {posts.map((post, i) => (
-          <a class="notebook-card sr__child" href={`/blog/${postSlug(post)}/`} style={`--sr-i:${i};transition-delay:${i * 120}ms`}>
+          <a class="notebook-card sr__child" href={`${base}${postSlug(post)}/`} style={`--sr-i:${i};transition-delay:${i * 120}ms`}>
             {post.data.cover && (
               <div class="notebook-card__thumb">
                 <img src={post.data.cover} alt="" width="400" height="250" loading="lazy" decoding="async" />
@@ -24,21 +30,21 @@ const posts = (await getPosts()).slice(0, 3);
               <div class="notebook-card__meta">
                 <span class="notebook-card__cat">{post.data.category}</span>
                 <span class="notebook-card__dot" aria-hidden="true">·</span>
-                <span>{formatDate(post.data.date)}</span>
+                <span>{formatDate(post.data.date, lang)}</span>
                 <span class="notebook-card__dot" aria-hidden="true">·</span>
-                <span>{post.data.readingMinutes} min</span>
+                <span>{post.data.readingMinutes} {t.min}</span>
               </div>
               <h3 class="notebook-card__title">{post.data.title}</h3>
               <p class="notebook-card__desc">{post.data.description}</p>
-              <span class="notebook-card__more">Read <Icon name="arrow-right" size={15} /></span>
+              <span class="notebook-card__more">{t.read} <Icon name="arrow-right" size={15} /></span>
             </div>
           </a>
         ))}
       </div>
 
       <div class="notebook-all">
-        <a href="/blog/" class="notebook-all__link">
-          Browse all posts <Icon name="arrow-right" size={16} />
+        <a href={base} class="notebook-all__link">
+          {t.all} <Icon name="arrow-right" size={16} />
         </a>
       </div>
     </div>

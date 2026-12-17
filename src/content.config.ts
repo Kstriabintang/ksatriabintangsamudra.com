@@ -46,20 +46,28 @@ const projects = defineCollection({
   }),
 });
 
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/blog' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    category: z.string(),
-    tags: z.array(z.string()).min(1).max(6),
-    readingMinutes: z.number().int().positive(),
-    cover: z.string().optional(),
-    takeaways: z.array(z.string()).max(6).optional(),
-    faq: z.array(z.object({ q: z.string(), a: z.string() })).max(6).optional(),
-    draft: z.boolean().default(false),
-  }),
+const postSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  date: z.coerce.date(),
+  category: z.string(),
+  tags: z.array(z.string()).min(1).max(6),
+  readingMinutes: z.number().int().positive(),
+  cover: z.string().optional(),
+  takeaways: z.array(z.string()).max(6).optional(),
+  faq: z.array(z.object({ q: z.string(), a: z.string() })).max(6).optional(),
+  draft: z.boolean().default(false),
 });
 
-export const collections = { projects, blog };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/blog' }),
+  schema: postSchema,
+});
+
+// Articles written in Indonesian, shown under /id/artikel/. `jasa` = slug of the service page the article belongs to.
+const artikel = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/artikel' }),
+  schema: postSchema.extend({ jasa: z.string() }),
+});
+
+export const collections = { projects, blog, artikel };

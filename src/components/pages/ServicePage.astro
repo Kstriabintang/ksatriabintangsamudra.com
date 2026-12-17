@@ -9,6 +9,7 @@ import { planPrice, servicePath, services, type Service } from '../../data/servi
 import { projectsId } from '../../data/id/projects';
 import { metaDescriptions } from '../../data/meta';
 import { getProjects, projectPoster } from '../projects/projects';
+import { getArtikel, postSlug } from '../blog/posts';
 import type { Lang } from '../../i18n/routes';
 
 interface Props {
@@ -52,6 +53,7 @@ const related = s.related.flatMap((id) => {
   return p ? [{ id, title: p.data.title, poster: projectPoster(p), text: lang === 'id' ? projectsId[id].summary : (metaDescriptions[`/projects/${id}/`] ?? p.data.summary) }] : [];
 });
 const others = services.filter((x) => x !== s);
+const artikel = lang === 'id' ? (await getArtikel()).filter((a) => a.data.jasa === s.slug.id) : [];
 
 const jsonLd = [
   {
@@ -175,6 +177,13 @@ const jsonLd = [
           ))}
         </div>
       </div>
+
+      {artikel.length > 0 && (
+        <div class="svc-section">
+          <h2>Baca dulu sebelum memutuskan</h2>
+          <ul class="svc-related">{artikel.map((a) => <li><a href={`/id/artikel/${postSlug(a)}/`}>{a.data.title}<span>{a.data.description}</span></a></li>)}</ul>
+        </div>
+      )}
 
       <div class="svc-section">
         <h2>{t.other}</h2>

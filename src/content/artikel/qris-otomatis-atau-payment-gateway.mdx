@@ -1,0 +1,78 @@
+---
+title: QRIS otomatis atau payment gateway untuk UMKM?
+description: Tiga cara menerima QRIS di website, kelebihan dan risikonya, serta pelajaran dari tutupnya Pakasir pada November 2026.
+date: 2026-12-18
+category: Pembayaran
+tags: [QRIS, Payment gateway, UMKM, Toko online]
+readingMinutes: 6
+cover: /images/blog/qris-otomatis-atau-payment-gateway.jpg
+jasa: jasa-pembuatan-website-toko-online
+takeaways:
+  - "Pesanan masih sedikit: gambar QRIS dan cek manual sudah cukup."
+  - "Pesanan ramai dan semuanya QRIS: konfirmasi otomatis ke QRIS sendiri menghemat waktu, tetapi bergantung pada satu HP."
+  - "Butuh banyak cara bayar atau nilai transaksinya besar: pilih payment gateway berizin."
+faq:
+  - q: "Bolehkah QRIS dipakai untuk jualan online?"
+    a: "Boleh. Bank Indonesia menyebutnya QRIS Tanpa Tatap Muka: penjual membagikan gambar QRIS, lalu pembeli scan dan memasukkan nominal. Penyedia QRIS Anda bisa punya ketentuan tambahan, jadi tetap periksa di sana."
+  - q: "Berapa batas transaksi QRIS?"
+    a: "Paling banyak Rp10 juta per transaksi menurut Bank Indonesia. Penyedia bisa menetapkan batas harian atau bulanan sendiri."
+  - q: "Apa yang terjadi kalau payment gateway tutup?"
+    a: "Tombol bayar di website Anda berhenti bekerja, dan saldo yang belum ditarik harus segera dicairkan. Karena itu tarik saldo secara rutin dan simpan catatan transaksi sendiri."
+---
+
+Pada 25 November 2026, [Pakasir berhenti beroperasi](https://pakasir.com/). Layanan ini dikenal mudah dan murah untuk toko kecil. Dalam [pengumumannya](https://digitalkit.id/review-jujur-pakasir-payment-gateway/), perusahaan pengelolanya menyebut perhatian regulator terhadap transaksi online memakai QRIS dan banyaknya penyalahgunaan.
+
+Kejadian itu mengingatkan bahwa cara menerima uang perlu dipilih dengan sadar. Tulisan ini membandingkan tiga cara menerima QRIS di website. Supaya terbuka: cara kedua memakai VaroPay, sistem buatan saya sendiri, jadi silakan menilai bagian itu dengan lebih kritis.
+
+## Tiga cara menerima QRIS
+
+| | Gambar QRIS, cek manual | QRIS sendiri, konfirmasi otomatis | Payment gateway |
+|---|---|---|---|
+| Uang masuk ke | Akun QRIS Anda | Akun QRIS Anda | Penyedia dulu, lalu dicairkan |
+| Konfirmasi | Anda cek sendiri | Otomatis | Otomatis |
+| Cara bayar | QRIS | QRIS | QRIS, transfer bank, e-wallet, kartu |
+| Biaya layanan | Tidak ada | Biaya pemasangan | Per transaksi |
+| Yang disiapkan | Gambar QRIS | QRIS dan HP Android yang selalu menyala | Dokumen usaha untuk pendaftaran |
+| Titik lemah | Lambat, rawan bukti transfer palsu | Bergantung pada HP itu | Bergantung pada penyedianya |
+
+Untuk ketiganya, potongan QRIS mengikuti [aturan Bank Indonesia](https://www.bi.go.id/id/publikasi/ruang-media/cerita-bi/pages/mdr-qris.aspx). Usaha mikro tidak dipotong sampai Rp500 ribu per transaksi, dan 0,3% di atas itu. Usaha yang lebih besar tidak dipotong sampai Rp100 ribu, dan 0,7% di atasnya.
+
+## Cara 1: gambar QRIS dan cek manual
+
+Bank Indonesia mengakui cara ini dengan nama [QRIS Tanpa Tatap Muka](https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/ritel/kanal-layanan/qris/default.aspx). Anda membagikan gambar QRIS lewat katalog, tagihan, atau website, lalu pembeli memasukkan nominalnya.
+
+Ini pilihan terbaik untuk memulai. Satu aturan penting: **lihat mutasi di aplikasi Anda, jangan percaya gambar bukti transfer.** Gambar mudah dipalsukan.
+
+## Cara 2: QRIS sendiri dengan konfirmasi otomatis
+
+Caranya: setiap pesanan diberi nominal unik, misalnya Rp50.000 menjadi Rp50.187. Saat uang masuk, aplikasi di HP toko membaca notifikasinya, lalu website menandai pesanan itu lunas.
+
+Kelebihannya, uang langsung masuk ke akun Anda dan tidak mampir ke siapa pun. Kekurangannya perlu diketahui sejak awal:
+
+- **HP-nya harus selalu menyala, dicas, dan tersambung internet.** Kalau mati, uang tetap masuk, tetapi pesanannya perlu dicek manual.
+- **Pembeli membayar sedikit lebih**, beberapa ratus rupiah, karena ada kode unik.
+- **Hanya QRIS.** Pembeli yang ingin transfer bank harus dilayani terpisah.
+- **Periksa ketentuan penyedia QRIS Anda.** Tanyakan apakah QRIS Anda boleh dipakai di website dengan nominal yang sudah terisi. Aturannya bisa berbeda antarpenyedia dan bisa berubah.
+
+Cara ini masuk akal untuk toko dengan banyak pesanan kecil yang hampir semuanya dibayar lewat QRIS.
+
+## Cara 3: payment gateway
+
+Penyedia pembayaran menyediakan halaman bayar lengkap dengan QRIS, transfer bank, e-wallet, dan kartu. Contoh biayanya di [Midtrans](https://midtrans.com/id/pricing): QRIS 0,7% dan transfer bank Rp4.000 per transaksi sebelum PPN.
+
+Pilih cara ini kalau pembeli Anda butuh banyak cara bayar, nilai transaksinya besar, atau Anda tidak ingin mengurus HP khusus. Pendaftarannya butuh dokumen usaha dan waktu pemeriksaan.
+
+## Pelajaran dari Pakasir
+
+1. **Periksa izinnya.** Penyedia yang menampung uang Anda seharusnya berizin Bank Indonesia, atau bekerja lewat mitra yang berizin. Tanyakan nama mitranya.
+2. **Tarik saldo secara rutin.** Uang yang mengendap di pihak lain adalah risiko Anda.
+3. **Simpan catatan transaksi sendiri.** Di situs Pakasir tertulis bahwa data pengguna dihapus enam hari setelah layanannya berhenti.
+4. **Buat websitenya mudah berganti penyedia.** Bagian pembayaran sebaiknya terpisah dari bagian lain, jadi kalau satu penyedia tutup, yang diganti hanya bagian itu.
+
+## Jadi pilih yang mana?
+
+- Kurang dari sekitar sepuluh pesanan online sehari: **cara 1**. Gratis, dan masih bisa dicek tangan.
+- Pesanan kecil tetapi ramai, pembelinya terbiasa QRIS: **cara 2**, dengan cara 1 sebagai cadangan.
+- Butuh transfer bank atau kartu, nilainya besar, atau usaha Anda sudah berbadan hukum: **cara 3**.
+
+Anda juga boleh mulai dari cara 1 lalu pindah. Yang penting, pesanan dan catatan uangnya tersimpan di tempat Anda sendiri.

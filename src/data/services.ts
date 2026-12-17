@@ -41,7 +41,7 @@ export const services: Service[] = [
     group: 'website',
     prices: [1_500_000, 3_500_000, null],
     website: true,
-    tech: ['Next.js', 'React', 'TypeScript', 'Cloudflare Workers', 'QRIS / VaroPay', 'Pakasir / Midtrans / Stripe', 'Supabase / D1'],
+    tech: ['Next.js', 'React', 'TypeScript', 'Cloudflare Workers', 'QRIS / VaroPay', 'Midtrans / Stripe', 'Supabase / D1'],
     related: ['makmur-motor', 'luxafoir', 'varo-store'],
     en: {
       label: 'Online store',
@@ -54,12 +54,12 @@ export const services: Service[] = [
       extra: [
         {
           h: 'How QRIS payments work',
-          p: ['The full store includes QRIS through VaroPay, the payment confirmation system I built. The buyer scans a QR with the exact amount already filled in, the money goes straight to your own QRIS account, and the order is marked as paid.', 'VaroPay is not a payment gateway and never holds your money. It needs two things from you:'],
+          p: ['The full store includes QRIS through VaroPay, the payment confirmation system I built. The buyer scans a QR with the exact amount already filled in, the money goes straight to your own QRIS account, and the order is marked as paid. The total includes a unique code of a few hundred rupiah, so every payment can be recognised.', 'VaroPay is not a payment gateway and never holds your money. It needs two things from you:'],
           list: ['A QRIS code of your own shop from DANA or ShopeePay', 'One Android phone (version 9 or newer) that stays on, charging and online'],
         },
         {
           h: 'Prefer a payment gateway?',
-          p: ['Pakasir, Midtrans and similar providers also work, at a different price that I put in the quote. Choose one if you need more ways to pay than QRIS, or do not want to keep a phone running. The provider charges its own fee per transaction, and the account is in your name.'],
+          p: ['Midtrans and other licensed providers also work, at a different price that I put in the quote. Choose one if you need more ways to pay than QRIS, or do not want to keep a phone running. The provider charges its own fee per transaction, and the account is in your name.'],
         },
       ],
       plans: [
@@ -84,12 +84,12 @@ export const services: Service[] = [
       extra: [
         {
           h: 'Bagaimana pembayaran QRIS bekerja?',
-          p: ['Paket toko lengkap sudah termasuk QRIS lewat VaroPay, sistem konfirmasi pembayaran buatan saya. Pembeli scan QR yang nominalnya sudah terisi, uangnya langsung masuk ke QRIS toko Anda, dan pesanan otomatis lunas.', 'VaroPay bukan payment gateway dan tidak memegang uang Anda. Yang perlu Anda siapkan:'],
+          p: ['Paket toko lengkap sudah termasuk QRIS lewat VaroPay, sistem konfirmasi pembayaran buatan saya. Pembeli scan QR yang nominalnya sudah terisi, uangnya langsung masuk ke QRIS toko Anda, dan pesanan otomatis lunas. Totalnya ditambah kode unik beberapa ratus rupiah, supaya setiap pembayaran bisa dikenali.', 'VaroPay bukan payment gateway dan tidak memegang uang Anda. Yang perlu Anda siapkan:'],
           list: ['QRIS toko Anda sendiri dari DANA atau ShopeePay', 'Satu HP Android versi 9 ke atas yang selalu menyala, dicas, dan tersambung internet'],
         },
         {
           h: 'Mau pakai payment gateway?',
-          p: ['Bisa juga memakai Pakasir, Midtrans, atau sejenisnya. Harganya berbeda dan saya tulis di penawaran. Pilihan ini cocok kalau Anda butuh cara bayar selain QRIS, atau tidak ingin menyiapkan HP khusus. Penyedianya mengenakan biaya per transaksi, dan akunnya atas nama Anda.'],
+          p: ['Bisa juga memakai Midtrans atau penyedia berizin lainnya. Harganya berbeda dan saya tulis di penawaran. Pilihan ini cocok kalau Anda butuh cara bayar selain QRIS, atau tidak ingin menyiapkan HP khusus. Penyedianya mengenakan biaya per transaksi, dan akunnya atas nama Anda.'],
         },
       ],
       plans: [

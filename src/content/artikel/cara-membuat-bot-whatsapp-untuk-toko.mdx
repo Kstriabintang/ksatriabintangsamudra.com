@@ -1,0 +1,77 @@
+---
+title: Cara membuat bot WhatsApp untuk toko tanpa diblokir
+description: Kenapa nomor toko bisa diblokir saat memakai bot WhatsApp, tiga cara yang tersedia, biayanya sejak Oktober 2026, dan langkah membuatnya.
+date: 2026-12-18
+category: Bot
+tags: [WhatsApp, Bot, UMKM, Otomasi]
+readingMinutes: 5
+cover: /images/blog/cara-membuat-bot-whatsapp-untuk-toko.jpg
+jasa: jasa-pembuatan-bot-telegram-whatsapp-discord
+takeaways:
+  - "Nomor diblokir karena memakai aplikasi tidak resmi atau mengirim pesan massal, bukan karena punya bot."
+  - "Untuk toko kecil, balasan otomatis di aplikasi WhatsApp Business sudah gratis dan sering kali cukup."
+  - "Bot sungguhan memakai WhatsApp Business Platform. Sejak 1 Oktober 2026, balasan di atas 1.000 pesan per bulan dikenakan biaya."
+faq:
+  - q: "Apakah bot WhatsApp bisa gratis?"
+    a: "Bisa, kalau cukup dengan salam, pesan saat tutup, dan balasan cepat di aplikasi WhatsApp Business. Bot yang tersambung ke pesanan dan stok memakai WhatsApp Business Platform, yang punya jatah 1.000 pesan layanan gratis per nomor per bulan."
+  - q: "Apakah nomor lama bisa dipakai untuk bot?"
+    a: "Tergantung keadaan nomornya. Cara paling aman adalah memakai nomor baru khusus untuk bot, jadi nomor utama toko tidak terganggu saat masa percobaan."
+  - q: "Apakah boleh mengirim promo ke semua pelanggan?"
+    a: "Hanya ke pelanggan yang setuju menerimanya, dengan pesan yang sudah disetujui Meta, dan berbayar per pesan. Mengirim ke nomor acak bisa membuat nomor Anda diblokir."
+---
+
+Banyak toko ingin WhatsApp-nya bisa membalas sendiri. Banyak juga yang akhirnya kehilangan nomor, karena memakai alat yang salah. Nomor yang sudah dikenal pelanggan bertahun-tahun itu mahal, jadi bagian ini perlu dipahami dulu sebelum membuat botnya.
+
+## Kenapa nomor bisa diblokir?
+
+Ada dua penyebab utama menurut aturan WhatsApp sendiri:
+
+1. **Aplikasi atau pustaka tidak resmi.** WhatsApp menyatakan akun bisa diblokir sementara atau selamanya kalau [terhubung ke aplikasi tidak resmi](https://faq.whatsapp.com/1217634902127718/). Alat yang meminta Anda scan QR seperti WhatsApp Web lalu mengirim pesan otomatis biasanya termasuk golongan ini.
+2. **Pesan massal dan otomatis di aplikasi biasa.** Aplikasi WhatsApp [tidak dibuat untuk pengiriman massal atau otomatis](https://faq.whatsapp.com/5957850900902049), dan itu melanggar ketentuannya.
+
+Jadi yang bermasalah bukan botnya, tetapi jalurnya.
+
+## Tiga cara yang tersedia
+
+| Cara | Biaya | Risiko diblokir | Kemampuan |
+|---|---|---|---|
+| Balasan otomatis di aplikasi WhatsApp Business | Gratis | Rendah | Salam, pesan saat tutup, balasan cepat |
+| WhatsApp Business Platform (API resmi) | Per pesan, ada jatah gratis | Rendah selama mengikuti aturan | Menu, pesanan, stok, pembayaran, laporan |
+| Alat tidak resmi | Kelihatannya murah | **Tinggi** | Macam-macam, sampai nomornya hilang |
+
+Coba cara pertama dulu. Salam pembuka yang berisi jam buka, alamat, dan tautan katalog sudah mengurangi banyak pertanyaan berulang.
+
+## Berapa biaya API resmi?
+
+Aturannya berubah pada 1 Oktober 2026. Ringkasnya, menurut [halaman harga resmi Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing):
+
+- Pesan dari pelanggan ke Anda tidak dikenakan biaya.
+- Setelah pelanggan mengirim pesan, Anda punya waktu **24 jam** untuk membalas dengan bebas.
+- Balasan itu disebut pesan layanan. Setiap nomor mendapat **1.000 pesan layanan gratis per bulan**. Mulai pesan ke-1.001, ada biaya per pesan.
+- Di luar 24 jam, Anda hanya boleh mengirim pesan dengan format yang sudah disetujui, dan itu berbayar.
+
+Tarif per pesan berbeda menurut negara dan jenisnya, dan bisa berubah. Periksa daftar harga Meta yang terbaru sebelum menghitung anggaran.
+
+Dari aturan ini ada satu pelajaran praktis: **bot yang cerewet itu mahal.** Satu jawaban lengkap lebih hemat daripada lima pesan pendek.
+
+## Langkah membuat botnya
+
+1. **Catat pertanyaan selama seminggu.** Tulis semua yang ditanyakan pelanggan, lalu ambil sepuluh yang paling sering. Itulah menu bot Anda.
+2. **Tulis jawabannya dengan bahasa Anda sendiri.** Singkat, sekali kirim, dan akhiri dengan pilihan berikutnya.
+3. **Tentukan kapan manusia mengambil alih.** Keluhan, permintaan khusus, dan pembeli yang bingung harus bisa langsung ke Anda.
+4. **Siapkan akun bisnis Meta dan nomor khusus.** Data usaha yang lengkap mempercepat pemeriksaan.
+5. **Sambungkan ke data toko.** Harga dan stok sebaiknya dibaca dari satu tempat, supaya bot tidak menjawab harga lama.
+6. **Uji dengan lima orang yang belum pernah melihatnya.** Perhatikan di bagian mana mereka berhenti.
+
+## Kapan Telegram lebih cocok?
+
+Kalau Anda menjual produk digital atau pembelinya sudah terbiasa dengan Telegram, bot Telegram lebih mudah: tanpa biaya per pesan dan tombolnya lebih bebas. Toko saya sendiri berjalan di Telegram, dan cerita teknis bot sejenisnya ada di [studi kasus bot auto-order](/projects/telegram-autoorder/) (bahasa Inggris).
+
+Kalau pelanggan Anda ibu-ibu di sekitar rumah, jawabannya hampir pasti tetap WhatsApp.
+
+## Daftar periksa supaya aman
+
+- Pakai WhatsApp Business Platform, atau balasan otomatis bawaan aplikasinya.
+- Kirim promo hanya ke pelanggan yang setuju, dan sediakan cara berhenti.
+- Jangan membeli daftar nomor.
+- Simpan daftar pelanggan di luar WhatsApp, supaya Anda tidak kehilangan semuanya kalau terjadi sesuatu pada nomor itu.

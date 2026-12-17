@@ -16,7 +16,7 @@ const toId = new Map(pairs);
 const toEn = new Map(pairs.map(([en, id]) => [id, en]));
 
 /** Closest page for the switch when there is no exact translation (no hreflang for these). */
-const nearest: Record<string, string> = { '/hire-me/': '/id/jasa/' };
+const nearest: Record<string, string> = { '/hire-me/': '/id/jasa/', '/blog/': '/id/artikel/', '/id/artikel/': '/blog/' };
 
 export const langOf = (path: string): Lang => (path === '/id' || path.startsWith('/id/') ? 'id' : 'en');
 
@@ -28,8 +28,8 @@ export function alternates(path: string): { en: string; id: string } | undefined
 
 export function switchHref(path: string): string {
   const alt = alternates(path);
-  if (langOf(path) === 'id') return alt?.en ?? '/';
-  return alt?.id ?? nearest[path] ?? '/id/';
+  const home = langOf(path) === 'id' ? (path.startsWith('/id/artikel/') ? '/blog/' : '/') : path.startsWith('/blog/') ? '/id/artikel/' : '/id/';
+  return (langOf(path) === 'id' ? alt?.en : alt?.id) ?? nearest[path] ?? home;
 }
 
 /** Internal link in the reader's language: the translation when it exists, otherwise the English page. */

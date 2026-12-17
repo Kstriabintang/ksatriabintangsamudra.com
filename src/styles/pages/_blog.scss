@@ -113,3 +113,15 @@
 .blog-card--sm {padding:1.5rem 1.6rem; border:1px solid var(--card-border); border-radius:14px; background:var(--card-bg)}
 .blog-card--sm:hover {border-color:#02aab059; transform:translateY(-3px)}
 .blog-card--sm .blog-card__title {font-size:1.65rem; margin:.6rem 0 .8rem}
+
+// Link from an Indonesian article to the service it is about.
+.post-service {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.4rem 2.4rem; margin:3.6rem 0; padding:2rem 2.4rem; border:1px solid var(--card-border, rgba(0,0,0,.08)); border-left:3px solid #02aab0; border-radius:12px; background:var(--card-bg, #f8f9fa)}
+.post-service__text {flex:1 1 280px; margin:0; font-size:1.5rem; line-height:1.6; text-align:left; color:var(--text-secondary, inherit)}
+.post-service__btn {padding:1rem 2rem; border-radius:8px; background:linear-gradient(135deg,#02aab0,#00cdac); color:#fff!important; font-size:1.45rem; font-weight:600; text-decoration:none; white-space:nowrap}
+
+// Tables in articles: readable size, scroll sideways on phones.
+.prose table {width:100%; margin:2rem 0 2.4rem; border-collapse:collapse; font-size:1.5rem; line-height:1.5}
+.prose th,.prose td {padding:1.1rem 1.4rem 1.1rem 0; text-align:left; vertical-align:top; border-bottom:1px solid var(--card-border, rgba(0,0,0,.1))}
+.prose thead th {font-size:1.35rem; font-weight:700; border-bottom:2px solid #02aab0}
+.prose tbody td:first-child {font-weight:600}
+@media(max-width:44em) { .prose table {display:block; overflow-x:auto; -webkit-overflow-scrolling:touch} .prose th,.prose td {min-width:150px} .prose th:first-child,.prose td:first-child {min-width:110px} }

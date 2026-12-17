@@ -1,0 +1,44 @@
+---
+// Articles in Indonesian, for small businesses that compare options before ordering.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import OptimizedImage from '../../../components/ui/OptimizedImage.astro';
+import { site } from '../../../data/site';
+import { formatDate, getArtikel, postSlug } from '../../../components/blog/posts';
+import '../../../styles/pages/_tool-page.scss';
+import '../../../styles/pages/_blog.scss';
+
+const posts = await getArtikel();
+const url = new URL('/id/artikel/', site.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Blog', '@id': url, url, name: `Artikel ${site.name}`, inLanguage: 'id', author: { '@id': `${site.url}/#person` },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${url}${postSlug(p)}/`, datePublished: p.data.date.toISOString() })),
+};
+---
+
+<BaseLayout title="Artikel untuk Pemilik Usaha" description="Panduan singkat tentang biaya website, toko online, bot WhatsApp, dan pembayaran QRIS untuk pemilik usaha. Ditulis dengan bahasa sehari-hari." jsonLd={jsonLd}>
+  <main class="tool-page">
+    <div class="tool-page__container tool-page__container--wide">
+      <nav class="tool-page__breadcrumb" aria-label="Posisi halaman">
+        <ol class="tool-page__breadcrumb-list"><li><a href="/id/">Beranda</a></li><li aria-hidden="true">›</li><li>Artikel</li></ol>
+      </nav>
+      <header class="tool-page__header">
+        <h1>Artikel untuk pemilik usaha</h1>
+        <p>Soal biaya, pilihan, dan risikonya, sebelum Anda membayar siapa pun. Catatan teknis berbahasa Inggris ada di <a href="/blog/" hreflang="en">Notebook</a>.</p>
+      </header>
+      <div class="blog-list">
+        {posts.map((p, i) => (
+          <a class="blog-card" href={`/id/artikel/${postSlug(p)}/`}>
+            {p.data.cover && <div class="blog-card__thumb"><OptimizedImage src={p.data.cover} alt="" width={480} height={300} loading={i === 0 ? 'eager' : 'lazy'} /></div>}
+            <div class="blog-card__body">
+              <div class="blog-card__meta"><span class="blog-card__cat">{p.data.category}</span><span class="blog-card__dot" aria-hidden="true">·</span><span>{formatDate(p.data.date, 'id')}</span><span class="blog-card__dot" aria-hidden="true">·</span><span>{p.data.readingMinutes} menit</span></div>
+              <h2 class="blog-card__title">{p.data.title}</h2>
+              <p class="blog-card__desc">{p.data.description}</p>
+              <span class="blog-card__more">Baca <Icon name="arrow-right" size={15} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

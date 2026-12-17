@@ -38,7 +38,7 @@ SELECTED PROJECTS
 
 SERVICES AND STARTING PRICES (for clients in Indonesia; the final price is in a written quote, 50% up front; clients abroad get a quote in USD)
 ${PRICES}
-- Stores and bots take QRIS through VaroPay by default; a payment gateway such as Pakasir or Midtrans has a different price.
+- Stores and bots take QRIS through VaroPay by default; a payment gateway such as Midtrans has a different price. Pakasir closed on 25 November 2026 and is no longer offered.
 - All prices: /pricing/ (Indonesian: /id/harga/)
 
 STACK

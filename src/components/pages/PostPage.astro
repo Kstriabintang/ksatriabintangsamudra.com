@@ -1,0 +1,187 @@
+---
+// One article, English (/blog/…) or Indonesian (/id/artikel/…).
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+import { postSlug, formatDate, type Artikel, type Post } from '../blog/posts';
+import { planPrice, servicePath, services } from '../../data/services';
+import { langOf, localize } from '../../i18n/routes';
+import '../../styles/pages/_tool-page.scss';
+import '../../styles/pages/_blog.scss';
+
+interface Props {
+  post: Post | Artikel;
+  /** Other articles in the same language. */
+  all: (Post | Artikel)[];
+}
+const { post, all } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const base = lang === 'id' ? '/id/artikel/' : '/blog/';
+const t = {
+  en: { home: 'Home', hub: 'Notebook', min: 'min read', cover: 'Cover image for', short: '⚡ The 30-second version', shortLabel: 'Key takeaways', faq: 'FAQ', faqLabel: 'Frequently asked questions', bio: 'Product Engineer & founder of Luxavero LLC — I ship production systems for mining, ISPs and small businesses from Riau, Indonesia, spec-first and AI-augmented.', work: 'Work with me →', more: 'More writing →', all: 'All posts', keep: 'Keep reading', read: 'Read', toc: 'On this page' },
+  id: { home: 'Beranda', hub: 'Artikel', min: 'menit baca', cover: 'Gambar sampul', short: 'Intinya dalam 30 detik', shortLabel: 'Ringkasan', faq: 'Tanya jawab', faqLabel: 'Pertanyaan yang sering ditanyakan', bio: 'Pembuat website, aplikasi, dan bot dari Riau. Membuat CoalTrack, Vensix, dan VaroPay, serta mengerjakan proyek klien.', work: 'Hubungi saya →', more: 'Artikel lainnya →', all: 'Semua artikel', keep: 'Baca juga', read: 'Baca', toc: 'Isi artikel' },
+}[lang];
+const service = 'jasa' in post.data ? services.find((s) => s.slug.id === (post as Artikel).data.jasa) : undefined;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const related = all.filter((p) => postSlug(p) !== postSlug(post)).slice(0, 2);
+
+const url = new URL(`${base}${postSlug(post)}/`, site.url).toString();
+const coverAbs = post.data.cover ? new URL(post.data.cover, site.url).toString() : undefined;
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.date.toISOString(),
+    dateModified: post.data.date.toISOString(),
+    author: { '@type': 'Person', name: site.name, url: site.url },
+    publisher: { '@type': 'Person', name: site.name, url: site.url },
+    ...(coverAbs ? { image: coverAbs } : {}),
+    mainEntityOfPage: url,
+    articleSection: post.data.category,
+    keywords: post.data.tags.join(', '),
+    inLanguage: lang,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: new URL(localize('/', lang), site.url).toString() },
+      { '@type': 'ListItem', position: 2, name: t.hub, item: new URL(base, site.url).toString() },
+      { '@type': 'ListItem', position: 3, name: post.data.title, item: url },
+    ],
+  },
+];
+if (post.data.faq && post.data.faq.length) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: post.data.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} type="article" image={post.data.cover} jsonLd={jsonLd}>
+  <main class="tool-page">
+    <article class="tool-page__container blog-post">
+      <nav class="tool-page__breadcrumb" aria-label="Breadcrumb">
+        <ol class="tool-page__breadcrumb-list">
+          <li><a href={localize('/', lang)}>{t.home}</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href={base}>{t.hub}</a></li>
+          <li aria-hidden="true">›</li>
+          <li>{post.data.category}</li>
+        </ol>
+      </nav>
+
+      <div class="blog-post__grid">
+        <div class="blog-post__main">
+      <header class="blog-post__head">
+        <div class="blog-post__meta">
+          <span class="blog-card__cat">{post.data.category}</span>
+          <span class="blog-card__dot" aria-hidden="true">·</span>
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+          <span class="blog-card__dot" aria-hidden="true">·</span>
+          <span>{post.data.readingMinutes} {t.min}</span>
+        </div>
+        <h1 class="blog-post__title">{post.data.title}</h1>
+        <p class="blog-post__lede">{post.data.description}</p>
+        <div class="blog-post__tags">
+          {post.data.tags.map((t) => <span class="blog-post__tag">{t}</span>)}
+        </div>
+      </header>
+
+      {post.data.cover && (
+        <figure class="blog-post__cover">
+          <img src={post.data.cover} alt={`${t.cover}: ${post.data.title}`} width="1280" height="800" loading="eager" decoding="async" />
+        </figure>
+      )}
+
+      {post.data.takeaways && post.data.takeaways.length > 0 && (
+        <aside class="tldr" aria-label={t.shortLabel}>
+          <p class="tldr__label">{t.short}</p>
+          <ul class="tldr__list">
+            {post.data.takeaways.map((t) => <li>{t}</li>)}
+          </ul>
+        </aside>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {post.data.faq && post.data.faq.length > 0 && (
+        <section class="post-faq" aria-label={t.faqLabel}>
+          <h2 class="post-faq__title">{t.faq}</h2>
+          <div class="post-faq__list">
+            {post.data.faq.map((f) => (
+              <details class="post-faq__item">
+                <summary class="post-faq__q">{f.q}</summary>
+                <p class="post-faq__a">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {service && (
+        <aside class="post-service">
+          <p class="post-service__text"><strong>{service[lang].h1}</strong><br />{service[lang].lede}</p>
+          <a class="post-service__btn" href={servicePath(service, lang)}>Lihat detail, {planPrice(service, 0, lang)}</a>
+        </aside>
+      )}
+
+      <aside class="post-author">
+        <img class="post-author__img" src="/images/profile.jpg" alt="Ksatria Bintang Samudra" width="72" height="72" loading="lazy" decoding="async" />
+        <div class="post-author__body">
+          <p class="post-author__name">Ksatria Bintang Samudra</p>
+          <p class="post-author__bio">{t.bio}</p>
+          <div class="post-author__links">
+            <a href={localize('/#contact', lang)}>{t.work}</a>
+            <a href={base}>{t.more}</a>
+          </div>
+        </div>
+      </aside>
+
+      <footer class="blog-post__foot">
+        <a class="blog-post__back" href={base}><Icon name="arrow-right" size={15} /> {t.all}</a>
+        {related.length > 0 && (
+          <div class="blog-post__related">
+            <h2 class="blog-post__related-title">{t.keep}</h2>
+            <div class="blog-post__related-grid">
+              {related.map((p) => (
+                <a class="blog-card blog-card--sm" href={`${base}${postSlug(p)}/`}>
+                  <span class="blog-card__cat">{p.data.category}</span>
+                  <h3 class="blog-card__title">{p.data.title}</h3>
+                  <span class="blog-card__more">{t.read} <Icon name="arrow-right" size={14} /></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </footer>
+        </div>
+
+        {toc.length > 1 && (
+          <aside class="blog-post__toc" aria-label={t.toc}>
+            <p class="blog-post__toc-label">{t.toc}</p>
+            <nav>
+              <ul>
+                {toc.map((h) => (
+                  <li><a href={`#${h.slug}`}>{h.text}</a></li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+        )}
+      </div>
+    </article>
+  </main>
+</BaseLayout>

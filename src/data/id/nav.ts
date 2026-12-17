@@ -18,7 +18,7 @@ export const navGroupsId: NavGroup[] = [
     items: [
       { label: 'Proyek', desc: 'Semua hasil kerja', href: '/projects/', icon: 'folder' },
       { label: 'Demo langsung', desc: 'Coba aplikasinya (Inggris)', href: '/demos/', icon: 'sparkles' },
-      { label: 'Artikel', desc: 'Catatan teknis (Inggris)', href: '/blog/', icon: 'file' },
+      { label: 'Artikel', desc: 'Biaya, bot, dan QRIS', href: '/id/artikel/', icon: 'file' },
       { label: 'GitHub', desc: '30+ repo publik', href: 'https://github.com/Kstriabintang', icon: 'github', external: true },
     ],
   },
@@ -54,7 +54,7 @@ export const footerColumnsId = [
   ] },
   { title: 'Lainnya', links: [
     { label: 'Kontak', href: '/#contact' },
-    { label: 'Artikel (Inggris)', href: '/blog/' },
+    { label: 'Artikel', href: '/id/artikel/' },
     { label: 'CV (Inggris)', href: '/resume/' },
     { label: 'Privasi (Inggris)', href: '/privacy/' },
   ] },
