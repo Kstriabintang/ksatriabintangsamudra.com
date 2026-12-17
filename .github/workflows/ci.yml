@@ -25,6 +25,9 @@ jobs:
       - name: Typecheck & content schemas
         run: npm run check
 
+      - name: Worker self-check
+        run: node worker/selfcheck.ts
+
       - name: Build
         run: npm run build
 

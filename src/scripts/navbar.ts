@@ -70,21 +70,27 @@ export function initNavbar() {
   // Dropdown groups — hover on desktop, click everywhere.
   document.querySelectorAll<HTMLElement>('[data-nav-group]').forEach((group) => {
     const trigger = group.querySelector<HTMLButtonElement>('.navbar-custom__group-trigger');
+    const isOpen = () => group.classList.contains('navbar-custom__group--open');
     let hoverTimer: number | undefined;
+    let openedByHover = false;
     trigger?.addEventListener('click', (e) => {
       e.stopPropagation();
-      const open = !group.classList.contains('navbar-custom__group--open');
+      // The first click on a menu that hover just opened keeps it open.
+      const open = !isOpen() || openedByHover;
+      openedByHover = false;
       closeAllGroups(group);
       setGroup(group, open);
     });
-    group.addEventListener('mouseenter', () => {
-      if (!DESKTOP.matches) return;
+    // Mouse only: a tap also fires emulated hover events, so the menu opened and the click closed it again.
+    group.addEventListener('pointerenter', (e) => {
+      if (!DESKTOP.matches || e.pointerType !== 'mouse') return;
       window.clearTimeout(hoverTimer);
       closeAllGroups(group);
+      if (!isOpen()) openedByHover = true;
       setGroup(group, true);
     });
-    group.addEventListener('mouseleave', () => {
-      if (!DESKTOP.matches) return;
+    group.addEventListener('pointerleave', (e) => {
+      if (!DESKTOP.matches || e.pointerType !== 'mouse') return;
       hoverTimer = window.setTimeout(() => setGroup(group, false), 120);
     });
   });

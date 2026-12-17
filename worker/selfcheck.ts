@@ -65,8 +65,14 @@ check('normalizeTopic', () => {
   assert.equal(normalizeTopic('C++ <script>'), 'c++ script');
 });
 
-check('windowKey buckets by hour', () => {
-  assert.equal(windowKey('chat', '1.2.3.4', 3600, 3600_000 * 5 + 10), 'rl:chat:1.2.3.4:5');
+const at = (hour: number, ip = '1.2.3.4') => windowKey('chat', ip, 3600, 3600_000 * hour + 10);
+const [key5, key5again, key6, other] = await Promise.all([at(5), at(5.5), at(6), at(5, '1.2.3.5')]);
+check('windowKey buckets by hour and never stores the address', () => {
+  assert.match(key5, /^rl:chat:[0-9a-f]{32}:5$/);
+  assert.equal(key5, key5again);
+  assert.notEqual(key5.split(':')[2], key6.split(':')[2]);
+  assert.notEqual(key5, other);
+  assert.ok(!key5.includes('1.2.3.4'));
 });
 
 check('sanitizeMermaid keeps plain flowcharts', () => {
