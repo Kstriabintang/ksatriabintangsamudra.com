@@ -1,0 +1,88 @@
+---
+title: VaroPay
+summary: QRIS payments that confirm themselves. The money goes straight to the shop, and its website knows the moment a bill is paid. Kits for PHP, Node.js and Python.
+category: web
+metric: Live QRIS auto-confirm
+tags: [FastAPI, Kotlin, QRIS, Webhooks, API]
+cover:
+  gradient: ['#0c081c', '#6d3cf0']
+  icon: credit-card
+links:
+  live: https://qris.ksatriabintangsamudra.com/docs
+status: Live · in active development
+year: 2026
+metrics:
+  - label: Automated backend checks
+    value: 106
+  - label: Android versions tested (9–16)
+    value: 8
+  - label: Ready-made integration kits
+    value: 3
+stack: [Python, FastAPI, SQLite, Kotlin, Android, Telegram Bot API, Caddy, GitHub Actions]
+featured: true
+order: 2
+---
+
+## The Challenge
+
+Many small shops in Indonesia already have a QRIS code on the counter. The money
+arrives, but their website has no idea. Someone has to open the e-wallet, look for
+the amount, match it to an order and only then send the goods. That works for five
+orders a day. It does not work at midnight, and it does not work for a bot that is
+supposed to sell on its own.
+
+I needed this solved for my own Telegram store first: the buyer scans, the order is
+confirmed without me, and the money still goes straight to the shop's own account.
+
+## My Approach
+
+Every bill gets its own amount. An order of Rp15,000 becomes Rp15,187, and those last
+three digits identify the payment. The buyer receives a QR with the exact amount
+already inside, so there is nothing to type.
+
+The confirmation comes from the shop itself. A small Android app, written in Kotlin,
+runs on the shop's phone, reads the "payment received" notification from its e-wallet
+and forwards it over HTTPS. The server matches the amount, marks the bill as paid and
+calls the shop's website with a webhook signed with HMAC-SHA256, retried up to five
+times if the website is down.
+
+Shops stay separate by design. Each one has its own API key, webhook secret and QRIS,
+and money seen on one QRIS can only settle bills of that same QRIS. Only payments to a
+registered shop name count, so promotions and personal transfers are ignored.
+
+## The Hard Part
+
+The difficult bug was not in the code that handles money. It was a sleeping phone.
+When an Android phone lies locked and unplugged, the system can hold another app's
+notifications until somebody wakes it up. The payment had arrived, but the phone kept
+quiet about it.
+
+The app now keeps the phone out of that deep sleep, and an automated test on Android
+emulators checks it. The phone also reports its own health: permissions, battery,
+charger and its last sign of life. If something is wrong, the dashboard and the
+Telegram bot say so. A second phone can watch the same QRIS as a backup, and a payment
+seen by both is still recorded once.
+
+## Made for People Who Don't Code
+
+The next users are small businesses, so the guide is written in plain Indonesian. A
+shop owner downloads one zip, fills in a key and a secret, uploads three PHP files and
+opens the payment page. There are kits for PHP, Node.js and Python, and one button
+copies the whole guide so an AI assistant can walk them through it.
+
+All three kits were run from start to finish against a separate copy of the API: create a
+bill, show the QR, reject a forged webhook, receive the real one and refuse to charge a
+paid order twice.
+
+## The Results
+
+VaroPay is live and confirms payments for my own Telegram store. The backend is covered
+by **106 automated checks**, and the Android app is tested on **eight Android versions**,
+from 9 to 16, before a release.
+
+It also has clear limits. It is not a payment gateway and never holds anyone's money.
+It needs a phone that stays on and connected, and for now I set up each new shop by
+hand. The server code is private, but the
+[integration guide](https://qris.ksatriabintangsamudra.com/docs) is open to read and so
+is the [source of the Android app](https://github.com/Kstriabintang/qris-notif-bridge),
+so a shop can check exactly what the app sends from its phone.

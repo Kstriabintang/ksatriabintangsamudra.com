@@ -45,6 +45,7 @@ const actions = [
 
 const SHOTS: Record<string, string> = {
   'varo-store': 'varostore.com',
+  varopay: 'qris.ksatriabintangsamudra.com/docs',
   statsbuzz: 'statsbuzz.vercel.app',
   loupe: 'loupe.ksatriabintangsamudra.com',
   coaltrack: 'demo.coaltrack.id',
@@ -75,6 +76,32 @@ const GALLERIES: Record<string, { title: string; lead: string; items: GalleryIte
         src: '/images/shots/varo-store/gallery-invoice.jpg',
         alt: 'Branded Varo Store email receipt for a PLN electricity token purchase',
         caption: 'Every paid order sends a branded HTML receipt: the product, the token or serial, the fee and the total, with a link back to track the order.',
+      },
+    ],
+  },
+  varopay: {
+    title: 'A closer look',
+    lead: 'The owner dashboard and the integration guide. The interface is in Indonesian, and every shop, phone and amount shown here is demo data.',
+    items: [
+      {
+        src: '/images/shots/varopay/gallery-dashboard.jpg',
+        alt: 'VaroPay dashboard with demo data: money received today, two bills waiting for payment, two phones online and the latest paid orders',
+        caption: 'The home screen answers three questions at a glance: how much came in today, which bills are still waiting, and whether the phones are awake.',
+      },
+      {
+        src: '/images/shots/varopay/gallery-phones.jpg',
+        alt: 'VaroPay companion phones page with demo data: two phones online, each with six passed health checks and the QRIS codes it watches',
+        caption: 'Each phone reports its own health. Two phones can watch the same QRIS, and a payment seen by both is recorded once.',
+      },
+      {
+        src: '/images/shots/varopay/gallery-kit.jpg',
+        alt: 'VaroPay integration guide showing PHP, Node.js and Python tabs with six numbered installation steps',
+        caption: 'The guide for shop owners: pick a language, download one zip and follow the numbered steps.',
+      },
+      {
+        src: '/images/shots/varopay/gallery-stats.jpg',
+        alt: 'VaroPay statistics page with demo data: 30-day trend line, hourly bars and key totals',
+        caption: 'Statistics per shop or for all of them, by day and by hour, in Western Indonesia Time.',
       },
     ],
   },

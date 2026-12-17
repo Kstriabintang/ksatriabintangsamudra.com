@@ -24,9 +24,14 @@ const INTENTS: Intent[] = [
       'Vensix is an OpenAI-compatible AI gateway: one key routes to Claude, GPT, Gemini, DeepSeek and Kimi, with live cost-based metering, a Rupiah balance topped up via QRIS, and automated hosting provisioning. Built with FastAPI and SQLite.',
   },
   {
+    keywords: ['varopay', 'qris', 'payment', 'webhook', 'umkm'],
+    answer:
+      "VaroPay confirms QRIS payments automatically for small shops: every bill gets a unique amount, an Android app on the shop's phone forwards the payment notification, and the shop's website gets a signed webhook. The money goes straight to the shop's own account. It is live and used by Bintang's own Telegram store.",
+  },
+  {
     keywords: ['project', 'work', 'built', 'portfolio', 'building', 'shipped'],
     answer:
-      'Highlights: CoalTrack (mining workforce + payroll), Vensix (AI gateway), Makmur Motor (edge car showroom + CMS), Lavelle (digital wedding invitations), Wedding Saving (QRIS savings with Telegram automation), phishing threat-intel case files and a browser AR science lab. The Projects page has a case study for each.',
+      'Highlights: CoalTrack (mining workforce + payroll), Vensix (AI gateway), VaroPay (automatic QRIS confirmation), Makmur Motor (edge car showroom + CMS), Lavelle (digital wedding invitations), Wedding Saving (QRIS savings with Telegram automation), phishing threat-intel case files and a browser AR science lab. The Projects page has a case study for each.',
   },
   {
     keywords: ['stack', 'tech', 'language', 'framework', 'tools', 'skills'],
