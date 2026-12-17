@@ -32,14 +32,14 @@ const jsonLd = {
     <div class="pg-section__container">
       <header class="pg-section__head">
         <p class="pg-section__eyebrow">{demos.eyebrow}</p>
-        <h2 class="pg-section__title">{demos.title.lead} <em>{demos.title.em}</em></h2>
+        <h1 class="pg-section__title">{demos.title.lead} <em>{demos.title.em}</em></h1>
         <p class="pg-section__sub">{demos.sub}</p>
       </header>
 
       {demos.bands.map((band) => (
         <>
           <div class="pg-band">
-            <h3 class="pg-band__name"><span aria-hidden="true">{band.emoji}</span> {band.name}</h3>
+            <h2 class="pg-band__name"><span aria-hidden="true">{band.emoji}</span> {band.name}</h2>
           </div>
           <p class="demos-band__blurb">{band.blurb}</p>
 
@@ -63,7 +63,7 @@ const jsonLd = {
 
                 <div class="demo-card__body">
                   <div class="demo-card__head">
-                    <h4 class="demo-card__title">{d.title}</h4>
+                    <h3 class="demo-card__title">{d.title}</h3>
                     <span class="demo-card__tag">{d.category}</span>
                   </div>
                   <p class="demo-card__stack">{d.stack}</p>

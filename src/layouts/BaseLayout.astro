@@ -6,6 +6,7 @@ import CommandPalette from '../components/islands/CommandPalette';
 import Terminal from '../components/islands/Terminal';
 import ChatWidget from '../components/islands/ChatWidget';
 import { site } from '../data/site';
+import { metaDescriptions } from '../data/meta';
 
 interface Props {
   title?: string;
@@ -22,7 +23,7 @@ interface Props {
 
 const {
   title,
-  description = site.description,
+  description: pageDescription = site.description,
   image = '/og-image.png',
   type = 'website',
   jsonLd,
@@ -35,7 +36,10 @@ const viewportContent = lockZoom
   ? 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'
   : 'width=device-width, initial-scale=1';
 
-const pageTitle = title ? `${title} — ${site.name}` : site.title;
+// Search results cut titles around 60–65 characters, so long titles drop the name suffix.
+const fullTitle = title ? `${title} — ${site.name}` : site.title;
+const pageTitle = title && fullTitle.length > 65 ? title : fullTitle;
+const description = metaDescriptions[Astro.url.pathname] ?? pageDescription;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogImage = new URL(image, site.url).toString();
 

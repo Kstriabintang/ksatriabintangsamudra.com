@@ -207,6 +207,7 @@ const catWords = cats.filter((c) => c !== 'ALL').map((c) => c.toLowerCase()).joi
           <span class="ctf-cert__lock-icon" aria-hidden="true">🔒</span>
           <p><b data-cert-remaining>{challenges.length}</b> flags left to unlock your own — this is a live sample.</p>
         </div>
+        <p class="ctf-cert__disclaimer">Already have a certificate? <a href="/verify/">Check it here</a>.</p>
 
         <div class="ctf-cert__claim" data-cert-claim hidden>
           <label class="ctf-cert__claim-label" for="ctf-cert-name">Name on the certificate</label>
@@ -633,6 +634,7 @@ const catWords = cats.filter((c) => c !== 'ALL').map((c) => c.toLowerCase()).joi
     .ctf-cert__dl[hidden] { display: none; }
     .ctf-cert__dl:hover { background: var(--dim); }
     .ctf-cert__disclaimer { color: var(--text-secondary); font-size: 1.2rem; margin-top: 1rem; opacity: 0.8; }
+    .ctf-cert__disclaimer a { color: #00cdac; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
     @media (max-width: 640px) {
       .ctf-term__body { padding: 1.4rem 1.3rem 1.8rem; }
