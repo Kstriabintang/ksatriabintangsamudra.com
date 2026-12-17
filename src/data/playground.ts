@@ -41,7 +41,7 @@ export const playground: Playground = {
         {
           title: 'DevSec Toolbox',
           meta: 'Security · DevSecOps',
-          desc: '62 security & dev tools — on-device utilities plus live Cloudflare-Worker scanners (dependency CVEs, website, TLS, DNS, AI explainer) and a 270+ tool DevSecOps Arsenal.',
+          desc: '68 security & dev tools — on-device utilities plus live Cloudflare-Worker scanners (dependency CVEs, website, TLS, DNS, AI explainer) and a 270+ tool DevSecOps Arsenal.',
           href: 'https://devsec.ksatriabintangsamudra.com/',
           poster: '/images/tools/devsec.jpg',
           emoji: '🧰',

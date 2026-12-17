@@ -70,7 +70,7 @@ export const demos: Demos = {
           href: 'https://venwave.ksatriabintangsamudra.com',
           poster: '/images/tools/venwave.jpg',
           emoji: '🎧',
-          status: 'In maintenance',
+          status: 'Live demo',
           access: {
             kind: 'login',
             email: 'demo@ksatriabintangsamudra.com',
@@ -160,10 +160,10 @@ export const demos: Demos = {
           href: 'https://vensix.biz.id',
           poster: '/images/shots/vensix/desktop.jpg',
           emoji: '🔀',
-          status: 'In maintenance',
+          status: 'Live',
           access: {
             kind: 'open',
-            note: 'Live site — pre-launch, not yet open for commercial sign-ups.',
+            note: 'Live site. Sign in to get an API key, then top up with QRIS.',
           },
           caseStudy: '/projects/vensix/',
         },
@@ -267,8 +267,8 @@ export const demos: Demos = {
         {
           title: 'DevSec Toolbox',
           category: 'Security · DevSecOps',
-          stack: '62 tools · live edge scanners',
-          desc: 'A full DevSecOps suite — 62 tools. On-device utilities (JWT, AES, hashing, JSON) plus live scanners (dependency CVEs via OSV, website/TLS/DNS/WHOIS, AI explainer) on Cloudflare Workers, and a 270+ tool DevSecOps Arsenal.',
+          stack: '68 tools · live edge scanners',
+          desc: 'A full DevSecOps suite — 68 tools. On-device utilities (JWT, AES, hashing, JSON) plus live scanners (dependency CVEs via OSV, website/TLS/DNS/WHOIS, AI explainer) on Cloudflare Workers, and a 270+ tool DevSecOps Arsenal.',
           href: 'https://devsec.ksatriabintangsamudra.com/',
           poster: '/images/tools/devsec.jpg',
           emoji: '🧰',

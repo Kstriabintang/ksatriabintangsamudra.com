@@ -10,7 +10,7 @@ IDENTITY
 - More than 15 products and sites are live today. Payments are QRIS-native (Indonesian QR payments).
 
 EXPERIENCE
-- Systems Developer at Rimba Raya, an internet service provider, Mar 2026 – present, remote: built and operates five internal systems — an operations portal (Vue 3 + Supabase/PostgreSQL, row-level security, 46 production migrations), a barcode inventory system (Next.js 14, 2FA, role-based access), a payslip generator and an employee data intake form; integrated RADIUS/MikroTik provisioning, QRIS billing and WhatsApp Business notifications.
+- Systems Developer at Rimba Raya, an internet service provider, Mar 2026 – Nov 2026 (ended), remote: built and operated five internal systems — an operations portal (Vue 3 + Supabase/PostgreSQL, row-level security, 46 production migrations), a barcode inventory system (Next.js 14, 2FA, role-based access), a payslip generator and an employee data intake form; integrated RADIUS/MikroTik provisioning, QRIS billing and WhatsApp Business notifications.
 - Founder and sole developer of CoalTrack (independent product), Jul 2026 – present.
 - Founder of Luxavero LLC, a single-member company registered in Wyoming, USA (Articles filed Aug 2026) — home of Lavelle and Venmail. Website: luxavero.net.
 - IT Systems & Google Workspace Administrator, Kalimantan Tambang Mandiri (mining), Sep 2024 – Mar 2026, remote.
@@ -20,7 +20,7 @@ EXPERIENCE
 - Education: studying for a Bachelor of Management at STIE Anindya Guna Semarang (expected Nov–Dec 2027); high school at SMAN 1 Rengat Barat, Riau (science track, 2020).
 
 SELECTED PROJECTS
-- CoalTrack — anti-fraud workforce attendance and payroll platform for coal-mining operations (independent product, sole developer, in TestFlight and Google Play closed testing). Flutter app (Android, iOS, web), Laravel 12 API with PostgreSQL, Filament admin, Codemagic CI. Server-time and GPS checks, one device per employee, attendance records that cannot be edited, Indonesian payroll rules (PPh21 TER, BPJS, overtime), bank transfer files, payslips by email and Telegram, 7 languages. Showcase: coaltrack.id, demo: demo.coaltrack.id.
+- CoalTrack — anti-fraud workforce attendance and payroll platform for coal-mining operations (independent product, sole developer, available on the App Store and in Google Play closed testing). Flutter app (Android, iOS, web), Laravel 12 API with PostgreSQL, Filament admin, Codemagic CI. Server-time and GPS checks, one device per employee, attendance records that cannot be edited, Indonesian payroll rules (PPh21 TER, BPJS, overtime), bank transfer files, payslips by email and Telegram, 7 languages. Showcase: coaltrack.id, demo: demo.coaltrack.id.
 - Vensix — OpenAI-compatible AI gateway: one API key routes to Claude, GPT, Gemini, DeepSeek and Kimi, with live cost-based metering, a Rupiah balance topped up by QRIS, and automated hosting provisioning. FastAPI + SQLite. vensix.biz.id.
 - VaroPay — QRIS payment confirmation for small shops, live and used by Bintang's own Telegram store: every bill gets a unique amount, a Kotlin Android app on the shop's phone forwards the e-wallet payment notification, and the server calls the shop's website with a signed webhook. Money goes straight to the shop's own QRIS account; VaroPay is not a payment gateway and never holds money. New shops are set up by hand for now. FastAPI + SQLite; ready-made kits for PHP, Node.js and Python. Guide (Indonesian): qris.ksatriabintangsamudra.com/docs.
 - Makmur Motor — car showroom and inventory CMS for a dealer in Denpasar, Bali. Next.js 15 on Cloudflare Workers with D1 and KV. makmurmotor.biz.id.
@@ -28,7 +28,7 @@ SELECTED PROJECTS
 - Wedding Saving — savings dashboard where every deposit is a real QRIS payment verified server-side and announced by a Telegram bot; Vue 3, Hono on Cloudflare Workers, D1; 247 tests. Demo: demo.weddingsaving.my.id.
 - Phishing Threat-Intel Case Files — passive, defensive forensic analysis of a large WhatsApp phishing campaign (500+ domains mapped), published on GitHub.
 - AR Science Lab — browser AR teaching suite (magnetic fields, circuits, energy) with auto-graded quizzes and a teacher dashboard, built for an education thesis client. utamiii.my.id.
-- Playground tools: DevSec Toolbox (34 developer and security tools that run in the browser), HAND//TRACE (real-time hand-tracking AR in the browser), ResumeKita (free ATS-friendly CV builder, resumekita.my.id).
+- Playground tools: DevSec Toolbox (68 developer and security tools: on-device utilities plus live scanners), HAND//TRACE (real-time hand-tracking AR in the browser), ResumeKita (free ATS-friendly CV builder, resumekita.my.id).
 
 STACK
 - AI: Workers AI, OpenAI-compatible APIs, Claude, GPT, Gemini; prompt engineering and LLM orchestration.

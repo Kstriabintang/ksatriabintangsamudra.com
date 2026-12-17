@@ -45,7 +45,7 @@ const INTENTS: Intent[] = [
   {
     keywords: ['job', 'work now', 'current', 'role', 'employer', 'rimba', 'luxavero', 'company', 'llc'],
     answer:
-      'Right now Bintang is a Systems Developer at Rimba Raya, an internet service provider (since Mar 2026), the founder and sole developer of CoalTrack, and the founder of Luxavero LLC — his company registered in Wyoming, USA.',
+      'Right now Bintang is the founder and sole developer of CoalTrack and the founder of Luxavero LLC, a company registered in Wyoming, USA. From March to November 2026 Bintang was also Systems Developer at Rimba Raya, an internet service provider. Open to remote work worldwide.',
   },
   {
     keywords: ['education', 'study', 'degree', 'university', 'college', 'kuliah'],

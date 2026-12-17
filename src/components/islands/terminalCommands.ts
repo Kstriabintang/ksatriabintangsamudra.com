@@ -100,10 +100,10 @@ ${B}About Bintang${R}
   for mining, payment-native automation on QRIS, and edge-native web apps
   on Cloudflare.
 
-  Today: Systems Developer at an internet service provider (Rimba Raya),
-  founder of CoalTrack, and founder of Luxavero LLC (Wyoming, USA).
-  Before that I ran IT systems and Google Workspace for a mining
-  company (Sep 2024 – Mar 2026), did freelance penetration testing on
+  Today: founder of CoalTrack, and founder of Luxavero LLC (Wyoming, USA).
+  Before that I was Systems Developer at an internet service provider
+  (Rimba Raya, Mar – Nov 2026), ran IT systems and Google Workspace for a
+  mining company (Sep 2024 – Mar 2026), did freelance penetration testing on
   Upwork (Jul 2023 – Jan 2024) and social-media data analysis
   (May 2020 – Mar 2022). Studying management at STIE Anindya Guna
   (expected 2027).

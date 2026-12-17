@@ -24,14 +24,14 @@ const shipped = [
   {
     label: 'CoalTrack — anti-fraud workforce & payroll for mining',
     year: '2026',
-    detail: 'Founder and sole developer. Flutter + Laravel 12 + PostgreSQL 16, 236 commits, 400+ automated tests. Tamper-resistant attendance (server time, device binding, mock-GPS rejection) feeding Indonesian statutory payroll, bank files and payslips in 7 languages. In TestFlight and Google Play closed testing.',
+    detail: 'Founder and sole developer. Flutter + Laravel 12 + PostgreSQL 16, 236 commits, 400+ automated tests. Tamper-resistant attendance (server time, device binding, mock-GPS rejection) feeding Indonesian statutory payroll, bank files and payslips in 7 languages. Available on the App Store and in Google Play closed testing.',
     links: [{ label: 'coaltrack.id →', href: 'https://coaltrack.id' }, { label: 'Live demo →', href: 'https://demo.coaltrack.id' }],
   },
   {
-    label: 'Rimba Raya — operations systems for a live ISP',
+    label: 'Rimba Raya — operations systems for an ISP',
     year: '2026',
-    detail: 'Five internal systems I built and operate: an operations portal (Vue 3 + Supabase, row-level security, 46 production migrations), barcode inventory with 2FA, payslips and employee intake — wired to RADIUS/MikroTik provisioning, QRIS billing and WhatsApp notifications.',
-    links: [{ label: 'portal.rimbaraya.net →', href: 'https://portal.rimbaraya.net' }],
+    detail: 'Five internal systems I built and operated as Systems Developer (Mar – Nov 2026): an operations portal (Vue 3 + Supabase, row-level security, 46 production migrations), barcode inventory with 2FA, payslips and employee intake — wired to RADIUS/MikroTik provisioning, QRIS billing and WhatsApp notifications. The company portal is now offline.',
+    links: [],
   },
   {
     label: 'Vensix — OpenAI-compatible AI gateway',
@@ -144,7 +144,7 @@ const faqLd = {
         <p>
           I’m Bintang (Ksatria Bintang Samudra) — an AI-augmented product engineer from Riau, Indonesia.
           I build software for mining and telecom operators: CoalTrack, an anti-fraud attendance and payroll platform for
-          coal mining, and the internal systems of a live internet service provider, where I work as Systems Developer. My
+          coal mining, and, as Systems Developer until November 2026, the internal systems of an internet service provider. My
           products — and my client work — run under Luxavero LLC, my company registered in Wyoming, USA.
         </p>
         <p>
@@ -190,9 +190,11 @@ const faqLd = {
                 <span class="about-page__shipped-year">{s.year}</span>
               </div>
               <p class="about-page__shipped-detail">{s.detail}</p>
-              <div class="about-page__shipped-links">
-                {s.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
-              </div>
+              {s.links.length > 0 && (
+                <div class="about-page__shipped-links">
+                  {s.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+                </div>
+              )}
             </li>
           ))}
         </ul>

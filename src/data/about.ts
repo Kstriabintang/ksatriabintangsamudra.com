@@ -14,7 +14,7 @@ export interface AboutPhoto {
 export const about = {
   headline: { lead: 'Product Engineer.', em: 'Mining & Vertical SaaS.' },
   intro:
-    "I'm Bintang — an AI-augmented product engineer from Riau, Indonesia who ships production systems end to end. Right now that means CoalTrack, an anti-fraud attendance and payroll platform for mining crews; the internal systems of a live internet service provider; Vensix, an OpenAI-compatible LLM gateway; and Luxavero LLC, the US company behind my products.",
+    "I'm Bintang — an AI-augmented product engineer from Riau, Indonesia who ships production systems end to end. Right now that means CoalTrack, an anti-fraud attendance and payroll platform for mining crews; Vensix, an OpenAI-compatible LLM gateway; and Luxavero LLC, the US company behind my products.",
   personality:
     'Before I built products I broke them — penetration testing for clients on Upwork — and then kept a multi-domain Google Workspace running for a mining company. That habit stuck: I treat every webhook as hostile, every number as something a customer will check, and every deploy as something I will have to support at 3 AM.',
   closer:
@@ -54,7 +54,7 @@ export const about = {
 
 export const currently = [
   { emoji: '🤖', label: 'Building', value: 'Vensix AI gateway' },
-  { emoji: '🚜', label: 'Shipping', value: 'CoalTrack 1.7' },
+  { emoji: '🚜', label: 'Shipping', value: 'CoalTrack 1.8' },
   { emoji: '🧠', label: 'Exploring', value: 'Multi-agent workflows' },
   { emoji: '📍', label: 'Based in', value: 'Riau, Indonesia' },
   { emoji: '🌏', label: 'Open to', value: 'Remote work worldwide' },

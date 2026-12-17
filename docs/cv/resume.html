@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- Source of public/cv/ksatria-bintang-samudra-resume.pdf. After editing, print to PDF from Chrome: A4, default scale, no headers, background off. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ksatria Bintang Samudra — Resume</title>
+<style>
+@page{size:A4;margin:15.5mm 15.4mm 14mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:10.1pt/1.44 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#1c1c1c}
+a{color:#1557a6;text-decoration:none}
+h1{font-size:20.5pt;line-height:1.2;letter-spacing:-.01em}
+.role{font-size:10.6pt;font-weight:700;margin-top:4pt}
+.contact{margin-top:4pt;font-size:9.6pt;color:#333;line-height:1.55}
+h2{font-size:12pt;letter-spacing:.03em;text-transform:uppercase;border-bottom:1px solid #bdbdbd;padding-bottom:4pt;margin:13pt 0 7pt;break-after:avoid}
+h3{font-size:10.6pt;margin-top:9pt;break-after:avoid}
+h2+h3,h2+section h3{margin-top:0}
+.when{font-size:9.4pt;font-weight:700;color:#555;break-after:avoid}
+section{break-inside:avoid}
+ul{padding-left:13.5pt;margin-top:2pt}li{margin-bottom:1.6pt}
+.p{margin-bottom:5pt}
+dl{display:grid;grid-template-columns:70pt 1fr;row-gap:2pt}dt{font-weight:700}
+</style>
+</head>
+<body>
+<h1>Ksatria Bintang Samudra</h1>
+<p class="role">Product Engineer — Mining &amp; Vertical SaaS &nbsp;|&nbsp; Flutter · Laravel · PostgreSQL · Next.js</p>
+<p class="contact">Riau, Indonesia &nbsp;|&nbsp; +62 852-6440-2640 &nbsp;|&nbsp; <a href="mailto:hello@ksatriabintangsamudra.com">hello@ksatriabintangsamudra.com</a><br>
+<a href="https://www.linkedin.com/in/ksatriabintangsamudra">linkedin.com/in/ksatriabintangsamudra</a> &nbsp;·&nbsp; <a href="https://github.com/Kstriabintang">github.com/Kstriabintang</a> &nbsp;·&nbsp; <a href="https://ksatriabintangsamudra.com">ksatriabintangsamudra.com</a></p>
+
+<h2>Summary</h2>
+<p>AI-augmented solo product engineer with 18 months inside mining-sector IT and hands-on experience building operations systems for an internet service provider. I own the domain and architecture, drive AI tooling through implementation, and verify what ships. Sole developer of CoalTrack — a Flutter app, a Laravel 12 / PostgreSQL 16 API, and an Indonesian statutory payroll engine — available on the App Store and in Google Play closed testing. Since 2024 the same specify-build-verify loop has taken me across five stacks, each learned on a live deadline.</p>
+
+<h2>Experience</h2>
+<section><h3>Founder &amp; Sole Developer — CoalTrack, Attendance &amp; Payroll for Coal Mining</h3>
+<p class="when">Independent product · Remote · Jul 2026 – Present · <a href="https://coaltrack.id">coaltrack.id</a> · <a href="https://demo.coaltrack.id">demo.coaltrack.id</a></p>
+<ul><li>Sole author across 236 commits: Flutter Android/iOS client, Laravel 12 + PostgreSQL 16 API, Filament/Vue 3 admin, and a Cloudflare Worker mail relay.</li>
+<li>Indonesian statutory payroll to cited regulation (PPh21 TER, BPJS with mining risk-class caps, Kepmenaker 102/2004 overtime) plus bank-ready CSV/PDF transfer files — money never moves through the app.</li>
+<li>Payroll computed identically on server (PHP) and handset (Dart), cross-verified by mirrored tests; append-only audit trail enforced by PostgreSQL triggers.</li>
+<li>Anti-fraud attendance (real GPS, mock-location detection, server-authoritative time); solo release line on Codemagic CI with 400+ tests, an App Store release, Google Play closed testing, and a 7-language UI.</li></ul></section>
+<section><h3>Founder — Luxavero LLC (Wyoming, USA) · <a href="https://luxavero.net">luxavero.net</a></h3>
+<p class="when">Remote · Aug 2026 – Present</p>
+<ul><li>Founded a US single-member LLC as the home for my products and client work.</li>
+<li>Ship and run Lavelle (wedding-invitation platform with per-couple subdomains) and Venmail (privacy-first temporary inbox with a developer API) — owning every layer, front end to DNS and mail.</li></ul></section>
+<section><h3>Systems Developer — Rimba Raya (Internet Service Provider)</h3>
+<p class="when">Remote · Mar 2026 – Nov 2026</p>
+<ul><li>Built and operated five internal systems for the ISP: operations portal, barcode inventory (2FA), payslip generator, employee-data intake, and a public showcase.</li>
+<li>Operations portal in Vue 3 + Supabase/PostgreSQL with 46 production migrations — row-level security, a universal audit table, role/region access and Leaflet mapping.</li>
+<li>Integrated RADIUS/MikroTik provisioning, QRIS billing and WhatsApp notifications; root-caused and fixed live performance, data-loss and VPS-outage incidents.</li></ul></section>
+<section><h3>IT Systems &amp; Google Workspace Administrator — Kalimantan Tambang Mandiri</h3>
+<p class="when">Remote · Mining sector · Sep 2024 – Mar 2026</p>
+<ul><li>Administered enterprise Google Workspace across multiple domains: identity, access, mail routing and storage.</li>
+<li>Built scripted backup/disaster-recovery routines and automation for user provisioning, groups and audit reporting.</li></ul></section>
+<section><h3>Freelance Penetration Tester — Upwork</h3>
+<p class="when">Remote · International clients · Jul 2023 – Jan 2024</p>
+<ul><li>Black-box and gray-box web-app assessments (injection, broken auth, access-control, business logic) with OWASP-aligned remediation reports.</li></ul></section>
+<section><h3>Social Media Data Analyst — Upwork</h3>
+<p class="when">Remote · May 2020 – Mar 2022</p>
+<ul><li>Cross-platform analytics (Instagram, TikTok, Twitter) informing content strategy for international clients.</li></ul></section>
+
+<h2>Selected Projects</h2>
+<p class="p"><b>Vensix — OpenAI-Compatible AI Gateway</b> · FastAPI · <a href="https://vensix.biz.id">vensix.biz.id</a> · One API key routes to Claude, GPT, Gemini, DeepSeek and Kimi with live cost metering and QRIS top-ups.</p>
+<p class="p"><b>Makmur Motor — Car Showroom Platform</b> · Next.js 15, Cloudflare Workers, D1, KV · Showroom + admin panel for a Denpasar dealership, running on the edge.</p>
+<p class="p"><b>Kiloan — Android POS for Laundry</b> · Flutter · Subscription point-of-sale app; second shipped Flutter product after CoalTrack.</p>
+<p class="p"><b>DevSec Toolbox</b> · Cloudflare Workers · <a href="https://devsec.ksatriabintangsamudra.com">devsec.ksatriabintangsamudra.com</a> · 68 developer &amp; security tools: on-device utilities plus live scanners.</p>
+<p class="p"><b>Phishing Forensics</b> · Published forensic dissection of a live Indonesian phishing campaign, documenting its infrastructure for defenders.</p>
+
+<h2>Technical Skills</h2>
+<dl><dt>Mobile:</dt><dd>Flutter, Dart, Riverpod, Android/iOS release engineering, Play Console, App Store Connect, TestFlight</dd>
+<dt>Backend:</dt><dd>Laravel 12, PHP, Node.js, FastAPI, REST API design</dd>
+<dt>Data:</dt><dd>PostgreSQL, Supabase, MySQL, MongoDB, Firebase, SQL migrations, row-level security</dd>
+<dt>Frontend:</dt><dd>Vue 3, React, Next.js, Astro, TypeScript, Tailwind CSS</dd>
+<dt>Infra:</dt><dd>Docker, Linux, Cloudflare (DNS, Workers, Pages, Email Routing), Codemagic CI, Git</dd>
+<dt>Security:</dt><dd>OWASP Top 10, penetration testing, Burp Suite, rate limiting, 2FA, secrets management</dd>
+<dt>Integrations:</dt><dd>QRIS payments, bank transfer files, RADIUS/MikroTik, WhatsApp Business, SMTP/DKIM</dd>
+<dt>AI practice:</dt><dd>Specification-driven prompting, multi-agent workflows, adversarial review of generated code, LLM API integration</dd></dl>
+
+<section><h2>Certifications &amp; Education</h2>
+<ul><li><b>Google AI Essentials</b> — Google / Coursera, Jul 2024 · <a href="https://coursera.org/verify/2SR5DJZ8JYPZ">coursera.org/verify/2SR5DJZ8JYPZ</a></li>
+<li><b>ISC2 Certified in Cybersecurity</b> — course pre-assessment completed · <b>Ethical Hacking · Expert Linux · Python</b> — MindLuster, Jul 2024</li>
+<li><b>STIE Anindya Guna Semarang</b> — Bachelor of Management (in progress, expected Nov–Dec 2027)</li>
+<li><b>Languages:</b> Indonesian (native) · English (professional working proficiency)</li></ul></section>
+</body>
+</html>

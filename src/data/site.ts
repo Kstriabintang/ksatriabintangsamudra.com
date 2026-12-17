@@ -7,7 +7,7 @@ export const site = {
   initials: 'KB',
   title: 'Ksatria Bintang Samudra — Product Engineer · Mining & Vertical SaaS',
   description:
-    'AI-augmented product engineer from Riau, Indonesia shipping production systems — CoalTrack (anti-fraud attendance & statutory payroll for coal mining), live ISP internal systems, and payment-native automation. Open to remote work worldwide.',
+    'AI-augmented product engineer from Riau, Indonesia shipping production systems — CoalTrack (anti-fraud attendance & statutory payroll for coal mining), internal systems for an ISP, and payment-native automation. Open to remote work worldwide.',
   location: 'Riau, Indonesia',
   locationLong: 'Riau, Indonesia',
   email: 'hello@ksatriabintangsamudra.com',
