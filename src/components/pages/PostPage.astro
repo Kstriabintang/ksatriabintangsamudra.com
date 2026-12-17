@@ -100,7 +100,10 @@ if (post.data.faq && post.data.faq.length) {
 
       {post.data.cover && (
         <figure class="blog-post__cover">
-          <img src={post.data.cover} alt={`${t.cover}: ${post.data.title}`} width="1280" height="800" loading="eager" decoding="async" />
+          <picture style="display:contents">
+            <source type="image/webp" srcset={`${post.data.cover.replace(/\.jpe?g$/i, '-small.webp')} 480w, ${post.data.cover.replace(/\.jpe?g$/i, '.webp')} 1280w`} sizes="(max-width: 44em) 100vw, 700px" />
+            <img src={post.data.cover} alt={`${t.cover}: ${post.data.title}`} width="1280" height="800" loading="eager" fetchpriority="high" decoding="async" />
+          </picture>
         </figure>
       )}
 

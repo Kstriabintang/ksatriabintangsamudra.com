@@ -107,7 +107,10 @@ const chips = ['LLM gateways', 'QRIS payments', 'webhooks', 'edge computing'];
         <div class="hero-portrait">
           <div class="hero-portrait__ring" aria-hidden="true"></div>
           <div class="hero-profile-photo">
-            <img src="/images/profile.jpg" alt={site.name} width="220" height="220" fetchpriority="high" decoding="async" />
+            <picture style="display:contents">
+              <source type="image/webp" srcset="/images/profile-small.webp 480w, /images/profile.webp 800w" sizes="220px" />
+              <img src="/images/profile.jpg" alt={site.name} width="220" height="220" fetchpriority="high" decoding="async" />
+            </picture>
           </div>
           <div class="availability-badge availability-badge--float">
             <span class="availability-badge__dot" aria-hidden="true"></span>
